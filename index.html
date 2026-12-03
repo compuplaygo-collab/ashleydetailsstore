@@ -8,16 +8,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-    body {
-      font-family: 'Inter', sans-serif;
-    }
-    .scrollbar-none::-webkit-scrollbar {
-      display: none;
-    }
-    .scrollbar-none {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    body { font-family: 'Inter', sans-serif; }
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-white text-neutral-800 antialiased selection:bg-[#00a8e8]/20 selection:text-[#0d1b2a]">
@@ -32,13 +25,9 @@
         <span class="hidden sm:inline">Email: pedidos@ashleydetails.pe</span>
       </div>
       <div class="flex items-center gap-3 font-semibold uppercase tracking-wider text-[11px]">
-        <button type="button" onclick="setActiveView('track')" class="hover:text-purple-200 transition">
-          Rastrear Pedido
-        </button>
+        <button type="button" onclick="setActiveView('track')" class="hover:text-purple-200 transition">Rastrear Pedido</button>
         <span class="text-purple-400/60">|</span>
-        <button type="button" onclick="setActiveView('admin')" class="hover:text-purple-200 transition">
-          Dashboard
-        </button>
+        <button type="button" onclick="setActiveView('admin')" class="hover:text-purple-200 transition">Dashboard</button>
       </div>
     </div>
   </div>
@@ -50,53 +39,27 @@
         <div class="h-12 sm:h-14 px-2.5 flex items-center justify-center shrink-0" data-brand-logo-slot>
           <svg viewBox="0 0 360 135" class="h-full w-auto text-white fill-current" role="img" aria-label="Ashley Details Store">
             <path d="M188 18c-8-12-26-10-24 4 1 8 10 12 21 15 11-3 20-7 21-15 2-14-16-16-18-4zm-3 22h-44l-7 8h51V40zm10 0h44l7 8h-51V40z" />
-            <text x="16" y="88" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="900" font-size="68" letter-spacing="-1">Ashley</text>
-            <text x="46" y="114" font-family="'Inter', sans-serif" font-style="normal" font-weight="800" font-size="22" letter-spacing="4">DETAILS STORE</text>
+            <text x="16" y="88" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="68" letter-spacing="-1">Ashley</text>
+            <text x="46" y="114" font-family="sans-serif" font-weight="800" font-size="22" letter-spacing="4">DETAILS STORE</text>
             <path d="M18 124h142l12-6 12 6 12-6 12 6h142l-138 3-12-3-12 3-12-3H18z" />
           </svg>
         </div>
         <div class="hidden sm:block border-l border-purple-300/30 pl-3">
-          <span class="text-[10px] font-semibold uppercase tracking-widest text-purple-200 block">
-            Artículos Personalizados & Regalos
-          </span>
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-purple-200 block">Artículos Personalizados & Regalos</span>
         </div>
       </div>
 
       <nav class="flex flex-wrap items-center gap-2 sm:gap-4">
-        <button
-          type="button"
-          onclick="setActiveView('track')"
-          class="flex items-center gap-2 px-2.5 py-2 text-xs font-bold leading-tight text-left transition text-purple-100 hover:text-white"
-        >
-          <svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-4.418 0-8 2.686-8 6v1.5c0 .276.224.5.5.5h15c.276 0 .5-.224.5-.5V20c0-3.314-3.582-6-8-6z" />
-          </svg>
-          <span>
-            <span class="block">Rastrear</span>
-            <span class="block">Pedido</span>
-          </span>
+        <button type="button" onclick="setActiveView('track')" class="flex items-center gap-2 px-2.5 py-2 text-xs font-bold text-purple-100 hover:text-white transition">
+          <svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-4.418 0-8 2.686-8 6v1.5c0 .276.224.5.5.5h15c.276 0 .5-.224.5-.5V20c0-3.314-3.582-6-8-6z" /></svg>
+          <span class="text-left"><span class="block">Rastrear</span><span class="block">Pedido</span></span>
         </button>
-        <button
-          type="button"
-          onclick="setActiveView('admin')"
-          class="flex items-center gap-2 px-2.5 py-2 text-xs font-bold leading-tight text-left transition text-purple-100 hover:text-white"
-        >
-          <svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M17 8V6.5a5 5 0 0 0-9.9-1 1 1 0 1 0 1.96.4A3 3 0 0 1 15 6.5V8H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1zm-5 5a1.5 1.5 0 0 1 .75 2.8V17.5a.75.75 0 0 1-1.5 0v-1.7A1.5 1.5 0 0 1 12 13z" />
-          </svg>
-          <span>
-            <span class="block">Ingreso</span>
-            <span class="block">de usuarios</span>
-          </span>
+        <button type="button" onclick="setActiveView('admin')" class="flex items-center gap-2 px-2.5 py-2 text-xs font-bold text-purple-100 hover:text-white transition">
+          <svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8V6.5a5 5 0 0 0-9.9-1 1 1 0 1 0 1.96.4A3 3 0 0 1 15 6.5V8H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1zm-5 5a1.5 1.5 0 0 1 .75 2.8V17.5a.75.75 0 0 1-1.5 0v-1.7A1.5 1.5 0 0 1 12 13z" /></svg>
+          <span class="text-left"><span class="block">Ingreso</span><span class="block">de usuarios</span></span>
         </button>
-        <button
-          type="button"
-          onclick="setActiveView('track')"
-          class="flex items-center gap-2.5 px-2.5 py-2 text-white hover:text-purple-100 transition text-left"
-        >
-          <svg class="w-8 h-8 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M2.25 3a.75.75 0 0 0 0 1.5h1.52l2.14 9.63A2.25 2.25 0 0 0 8.11 16h9.64a2.25 2.25 0 0 0 2.19-1.74l1.51-6.51A.75.75 0 0 0 20.72 6.8H5.83l-.46-2.09A1.5 1.5 0 0 0 3.91 3.5H2.25zm6.11 15.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" />
-          </svg>
+        <button type="button" onclick="openCartModal()" class="flex items-center gap-2.5 px-2.5 py-2 text-white hover:text-purple-100 transition text-left">
+          <svg class="w-8 h-8 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M2.25 3a.75.75 0 0 0 0 1.5h1.52l2.14 9.63A2.25 2.25 0 0 0 8.11 16h9.64a2.25 2.25 0 0 0 2.19-1.74l1.51-6.51A.75.75 0 0 0 20.72 6.8H5.83l-.46-2.09A1.5 1.5 0 0 0 3.91 3.5H2.25zm6.11 15.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" /></svg>
           <span class="leading-tight">
             <span class="block text-xs font-extrabold">Mi pedido</span>
             <span id="header-order-count" class="block text-xs text-purple-100 font-semibold">0 item(s)</span>
@@ -109,24 +72,12 @@
   <!-- Barra de Menús Superior Blanca -->
   <div class="bg-white border-b border-neutral-200 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-center gap-5 sm:gap-8 overflow-x-auto scrollbar-none text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#5b2a86]">
-      <button type="button" onclick="navigateTopMenu('inicio')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">
-        INICIO
-      </button>
-      <button type="button" onclick="navigateTopMenu('productos')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">
-        PRODUCTOS
-      </button>
-      <button type="button" onclick="navigateTopMenu('ofertas')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">
-        LO NUEVO / OFF%
-      </button>
-      <button type="button" onclick="navigateTopMenu('catalogos')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">
-        CATÁLOGOS
-      </button>
-      <button type="button" onclick="navigateTopMenu('trabajos')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">
-        TRABAJOS ENTREGADOS ▾
-      </button>
-      <button type="button" onclick="navigateTopMenu('contacto')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">
-        CONTÁCTENOS
-      </button>
+      <button type="button" onclick="setActiveView('catalog')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">INICIO</button>
+      <button type="button" onclick="state.showCategoriesPanel=true; renderApp();" class="whitespace-nowrap hover:text-[#6b2ea3] transition">PRODUCTOS</button>
+      <button type="button" onclick="setActiveView('catalog')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">LO NUEVO / OFF%</button>
+      <button type="button" onclick="state.showCategoriesPanel=true; renderApp();" class="whitespace-nowrap hover:text-[#6b2ea3] transition">CATÁLOGOS</button>
+      <button type="button" onclick="setActiveView('track')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">TRABAJOS ENTREGADOS ▾</button>
+      <button type="button" onclick="setActiveView('admin')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">CONTÁCTENOS</button>
     </div>
   </div>
 
@@ -138,43 +89,20 @@
     <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
       <div class="space-y-3">
         <div class="h-14 inline-flex items-center" data-brand-logo-slot>
-          <svg viewBox="0 0 360 135" class="h-full w-auto text-white fill-current" role="img" aria-label="Ashley Details Store">
-            <path d="M188 18c-8-12-26-10-24 4 1 8 10 12 21 15 11-3 20-7 21-15 2-14-16-16-18-4zm-3 22h-44l-7 8h51V40zm10 0h44l7 8h-51V40z" />
-            <text x="16" y="88" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="900" font-size="68" letter-spacing="-1">Ashley</text>
-            <text x="46" y="114" font-family="'Inter', sans-serif" font-style="normal" font-weight="800" font-size="22" letter-spacing="4">DETAILS STORE</text>
-            <path d="M18 124h142l12-6 12 6 12-6 12 6h142l-138 3-12-3-12 3-12-3H18z" />
-          </svg>
+          <svg viewBox="0 0 360 135" class="h-full w-auto text-white fill-current"><path d="M188 18c-8-12-26-10-24 4 1 8 10 12 21 15 11-3 20-7 21-15 2-14-16-16-18-4zm-3 22h-44l-7 8h51V40zm10 0h44l7 8h-51V40z" /><text x="16" y="88" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="68" letter-spacing="-1">Ashley</text><text x="46" y="114" font-family="sans-serif" font-weight="800" font-size="22" letter-spacing="4">DETAILS STORE</text><path d="M18 124h142l12-6 12 6 12-6 12 6h142l-138 3-12-3-12 3-12-3H18z" /></svg>
         </div>
-        <p class="text-slate-400 leading-relaxed">
-          Producción de artículos personalizados, regalos y estampados de calidad para clientes y empresas en todo el Perú.
-        </p>
+        <p class="text-slate-400 leading-relaxed">Producción de artículos personalizados, regalos y estampados de calidad para clientes y empresas en todo el Perú.</p>
       </div>
       <div class="space-y-2">
-        <h4 class="text-white font-black uppercase tracking-wider text-sm">
-          Secciones
-        </h4>
+        <h4 class="text-white font-black uppercase tracking-wider text-sm">Secciones</h4>
         <ul class="space-y-1.5">
-          <li>
-            <button type="button" onclick="setActiveView('catalog')" class="hover:text-[#00a8e8]">
-              Catálogo de Productos
-            </button>
-          </li>
-          <li>
-            <button type="button" onclick="setActiveView('track')" class="hover:text-[#00a8e8]">
-              Rastrear Pedido
-            </button>
-          </li>
-          <li>
-            <button type="button" onclick="setActiveView('admin')" class="hover:text-[#00a8e8]">
-              Panel de Administración
-            </button>
-          </li>
+          <li><button type="button" onclick="setActiveView('catalog')" class="hover:text-[#00a8e8]">Catálogo de Productos</button></li>
+          <li><button type="button" onclick="setActiveView('track')" class="hover:text-[#00a8e8]">Rastrear Pedido</button></li>
+          <li><button type="button" onclick="setActiveView('admin')" class="hover:text-[#00a8e8]">Panel de Administración</button></li>
         </ul>
       </div>
       <div class="space-y-2" id="footer-contact-info">
-        <h4 class="text-white font-black uppercase tracking-wider text-sm">
-          Contacto y Envíos
-        </h4>
+        <h4 class="text-white font-black uppercase tracking-wider text-sm">Contacto y Envíos</h4>
         <p class="text-slate-400">WhatsApp: +51 987 654 321</p>
         <p class="text-slate-400">Envíos: inDrive · Olva Courier · Shalom.com.pe</p>
         <p class="text-slate-400">Pagos: Yape · Transferencia · Depósito BCP</p>
@@ -185,22 +113,19 @@
     </div>
   </footer>
 
-  <!-- Ventana Flotante de Detalle y Galería -->
-  <div
-    id="preview-modal"
-    onclick="closeProductPreview()"
-    class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
-  >
-    <div id="preview-modal-card" onclick="event.stopPropagation()" class="bg-white text-neutral-800 border border-neutral-200 max-w-4xl w-full p-5 sm:p-7 shadow-2xl space-y-6 my-auto"></div>
+  <!-- Modal Vista Previa -->
+  <div id="preview-modal" onclick="closeProductPreview()" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="preview-modal-card" onclick="event.stopPropagation()" class="bg-white text-neutral-800 border border-neutral-200 max-w-4xl w-full p-5 sm:p-7 shadow-2xl space-y-6 my-auto rounded-lg"></div>
   </div>
 
-  <!-- Modal de Compra y Personalización -->
-  <div
-    id="order-modal"
-    onclick="closeOrderModal()"
-    class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
-  >
-    <div id="order-modal-card" onclick="event.stopPropagation()" class="bg-white text-neutral-800 border border-neutral-200 max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto"></div>
+  <!-- Modal Carrito -->
+  <div id="cart-modal" onclick="closeCartModal()" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="cart-modal-card" onclick="event.stopPropagation()" class="bg-white text-neutral-800 border border-neutral-200 max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto rounded-lg"></div>
+  </div>
+
+  <!-- Modal Personalización Directa -->
+  <div id="order-modal" onclick="closeOrderModal()" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="order-modal-card" onclick="event.stopPropagation()" class="bg-white text-neutral-800 border border-neutral-200 max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto rounded-lg"></div>
   </div>
 
   <script>
@@ -209,48 +134,6 @@
     const WHOLESALE_TIERS = [3, 6, 12, 24, 50, 100];
     const FALLBACK_IMG = 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&q=80';
     const ORDER_STATUSES = ['Recibido', 'Diseñando', 'Sublimando', 'Listo', 'En proceso de envío', 'Entregado'];
-    const STATUS_IMAGE_SPECS = { width: 800, height: 800, label: '800 x 800 px (Cuadrado 1:1 · JPEG / PNG)' };
-    const LOGO_SIZE_SPECS = { width: 360, height: 135, label: '360 x 135 px (Proporcional · JPEG / PNG)' };
-    const FAVICON_SIZE_SPECS = { width: 64, height: 64, label: '64 x 64 px (Cuadrado 1:1 · JPEG / PNG)' };
-
-    const INITIAL_STORE_CONTACT = {
-      phone: '+51 987 654 321',
-      email: 'pedidos@ashleydetails.pe',
-      shippingMethods: 'inDrive · Olva Courier · Shalom.com.pe',
-      paymentMethods: 'Yape · Transferencia · Depósito BCP'
-    };
-
-    const INITIAL_ADMIN_CREDS = {
-      user: 'admin',
-      pass: '1234'
-    };
-
-    const INITIAL_SHIPPING_BANNER = {
-      title: 'ENVIAMOS REGALOS PERSONALIZADOS PARA TODO EL PERÚ',
-      description: 'Nuestros productos personalizados están disponibles en cada rincón de Perú. ¡Aprovecha la oportunidad para celebrar momentos especiales con regalos únicos que reflejan el cariño y la atención que mereces!',
-      image: 'https://images.unsplash.com/photo-1526778537897-66e6f6b4b38b?w=800&q=80'
-    };
-
-    const INITIAL_BANNER_SLIDES = [
-      {
-        id: 'banner-1',
-        title: 'Cuadernos y Calendarios 2027',
-        subtitle: 'para un año lleno de grandes ideas',
-        image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?w=1400&q=80'
-      },
-      {
-        id: 'banner-2',
-        title: 'Polos y Merchandising Corporativo',
-        subtitle: 'estampados DTF y sublimación de alta duración',
-        image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=1400&q=80'
-      },
-      {
-        id: 'banner-3',
-        title: 'Tazas, Tomatodos y Regalos Únicos',
-        subtitle: 'precios por unidad y escalas al por mayor',
-        image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1400&q=80'
-      }
-    ];
 
     const FABRIC_TYPES = [
       { id: 'reactivo_20', label: 'Jersey Algodón Reactivo 20/1' },
@@ -259,26 +142,10 @@
       { id: 'spum_30', label: 'Jersey Algodón Spum 30/1' }
     ];
 
-    const INITIAL_CATEGORY_TREE = {
-      Ropa: ['Polos', 'Poleras', 'Uniformes'],
-      Tazas: ['Taza Blanca 11oz', 'Taza Mágica 11oz', 'Taza Cónica'],
-      Tomatodos: ['Deportivos', 'Sublimables', 'Termos'],
-      Gorras: ['Trucker', 'Clásicas'],
-      Llaveros: ['Acrílico', 'Metálicos'],
-      Cuadros: ['Aluminio', 'Portarretratos']
-    };
-
     function buildDefaultWholesaleTiers(priceUnit, priceBulk) {
-      const u = Number(priceUnit) || 20;
-      const b = Number(priceBulk) || Math.max(1, +(u * 0.75).toFixed(2));
-      return {
-        3: +(u * 0.92).toFixed(2),
-        6: +(u * 0.85).toFixed(2),
-        12: b,
-        24: +(b * 0.94).toFixed(2),
-        50: +(b * 0.88).toFixed(2),
-        100: +(b * 0.82).toFixed(2)
-      };
+      const u = Number(priceUnit) || 25;
+      const b = Number(priceBulk) || 18;
+      return { 3: +(u * 0.92).toFixed(2), 6: +(u * 0.85).toFixed(2), 12: b, 24: +(b * 0.94).toFixed(2), 50: +(b * 0.88).toFixed(2), 100: +(b * 0.82).toFixed(2) };
     }
 
     function buildDefaultFabricConfig() {
@@ -291,213 +158,30 @@
     }
 
     const INITIAL_PRODUCTS = [
-      {
-        id: 'polo-algodon',
-        name: 'Polo Algodón Personalizado',
-        category: 'Ropa',
-        subcategory: 'Polos',
-        priceUnit: 25,
-        priceBulk: 18,
-        bulkMin: 3,
-        wholesaleTiers: buildDefaultWholesaleTiers(25, 18),
-        description: 'Polo personalizado con estampado DTF de alta definición y excelente duración al lavado.',
-        image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&q=80',
-        images: [
-          'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&q=80',
-          'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80'
-        ],
-        badge: 'Más Vendido',
-        isPolo: true,
-        fabricPrices: buildDefaultFabricConfig()
-      },
-      {
-        id: 'taza-blanca',
-        name: 'Taza Blanca 11oz',
-        category: 'Tazas',
-        subcategory: 'Taza Blanca 11oz',
-        priceUnit: 15,
-        priceBulk: 10,
-        bulkMin: 3,
-        wholesaleTiers: { 3: 14, 6: 12.5, 12: 10, 24: 9.5, 50: 9, 100: 8.5 },
-        description: 'Taza blanca de cerámica sublimada con acabado brillante y colores vivos.',
-        image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80',
-        images: ['https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80'],
-        badge: 'Sublimación HD',
-        isPolo: false,
-        fabricPrices: buildDefaultFabricConfig()
-      },
-      {
-        id: 'taza-magica',
-        name: 'Taza Mágica 11oz',
-        category: 'Tazas',
-        subcategory: 'Taza Mágica 11oz',
-        priceUnit: 20,
-        priceBulk: 15,
-        bulkMin: 3,
-        wholesaleTiers: { 3: 18.5, 6: 17, 12: 15, 24: 14, 50: 13.5, 100: 13 },
-        description: 'Revela el diseño oculto al verter agua o bebida caliente. Ideal para regalos sorpresa.',
-        image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&q=80',
-        images: ['https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&q=80'],
-        badge: 'Sorpresa',
-        isPolo: false,
-        fabricPrices: buildDefaultFabricConfig()
-      },
-      {
-        id: 'tomatodo-personalizado',
-        name: 'Tomatodo Personalizado',
-        category: 'Tomatodos',
-        subcategory: 'Sublimables',
-        priceUnit: 25,
-        priceBulk: 18,
-        bulkMin: 3,
-        wholesaleTiers: { 3: 23, 6: 20.5, 12: 18, 24: 17, 50: 16, 100: 15 },
-        description: 'Tomatodo resistente y práctico con tapa segura, ideal para deporte, estudio, oficina o regalos.',
-        image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&q=80',
-        images: ['https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&q=80'],
-        badge: 'Resistente',
-        isPolo: false,
-        fabricPrices: buildDefaultFabricConfig()
-      },
-      {
-        id: 'llavero-acrilico',
-        name: 'Llavero Acrílico Personalizado',
-        category: 'Llaveros',
-        subcategory: 'Acrílico',
-        priceUnit: 8,
-        priceBulk: 5,
-        bulkMin: 3,
-        wholesaleTiers: { 3: 7.5, 6: 6.5, 12: 5.5, 24: 5, 50: 4.5, 100: 4 },
-        description: 'Llavero acrílico personalizado con impresión nítida y aro metálico resistente.',
-        image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80',
-        images: ['https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80'],
-        badge: 'Merchandising',
-        isPolo: false,
-        fabricPrices: buildDefaultFabricConfig()
-      }
+      { id: 'polo-algodon', name: 'Polo Algodón Personalizado', category: 'Ropa', subcategory: 'Polos', priceUnit: 25, priceBulk: 18, bulkMin: 3, wholesaleTiers: buildDefaultWholesaleTiers(25, 18), description: 'Estampado DTF de alta definición.', image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&q=80', badge: 'Más Vendido', isPolo: true, fabricPrices: buildDefaultFabricConfig() },
+      { id: 'taza-blanca', name: 'Taza Blanca 11oz', category: 'Tazas', subcategory: 'Taza Blanca 11oz', priceUnit: 15, priceBulk: 10, bulkMin: 3, wholesaleTiers: { 3: 14, 6: 12.5, 12: 10, 24: 9.5, 50: 9, 100: 8.5 }, description: 'Taza de cerámica brillante.', image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80', badge: 'Sublimación HD', isPolo: false, fabricPrices: buildDefaultFabricConfig() },
+      { id: 'taza-magica', name: 'Taza Mágica 11oz', category: 'Tazas', subcategory: 'Taza Mágica 11oz', priceUnit: 20, priceBulk: 15, bulkMin: 3, wholesaleTiers: { 3: 18.5, 6: 17, 12: 15, 24: 14, 50: 13.5, 100: 13 }, description: 'Revela el diseño al verter líquido caliente.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&q=80', badge: 'Sorpresa', isPolo: false, fabricPrices: buildDefaultFabricConfig() }
     ];
-
-    const INITIAL_ORDERS = [
-      {
-        id: 'ADS-1001',
-        customerName: 'María García',
-        phone: '+51 987654321',
-        productName: 'Taza Mágica 11oz',
-        category: 'Tazas',
-        subcategory: 'Taza Mágica 11oz',
-        fabric: '',
-        qty: 2,
-        unitPrice: 20,
-        totalPrice: 40,
-        customText: 'Diseño de cumpleaños con foto familiar.',
-        status: 'Diseñando',
-        createdAt: '2026-11-28 10:30',
-        statusImages: {
-          'Recibido': 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80',
-          'Diseñando': 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=800&q=80'
-        },
-        statusDescriptions: {
-          'Recibido': 'Pedido recibido correctamente en el sistema.',
-          'Diseñando': 'Personalizando la plantilla de impresión con la foto enviada.'
-        }
-      }
-    ];
-
-    const INITIAL_FEATURED_ITEMS = [
-      {
-        id: 'feat-1',
-        title: 'Identificador De Maletas',
-        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80',
-        productId: 'llavero-acrilico'
-      },
-      {
-        id: 'feat-2',
-        title: 'Kits Costura',
-        image: 'https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=500&q=80',
-        productId: 'taza-blanca'
-      },
-      {
-        id: 'feat-3',
-        title: 'Mochila Colapsible',
-        image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80',
-        productId: 'polo-algodon'
-      },
-      {
-        id: 'feat-4',
-        title: 'Navaja Multifunción',
-        image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&q=80',
-        productId: 'tomatodo-personalizado'
-      },
-      {
-        id: 'feat-5',
-        title: 'Pelota De Básquet Antiestrés',
-        image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=500&q=80',
-        productId: 'taza-magica'
-      },
-      {
-        id: 'feat-6',
-        title: 'Set Viajero Para Hombres',
-        image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500&q=80',
-        productId: 'polo-algodon'
-      }
-    ];
-
-    const INITIAL_ARTICLES = [
-      {
-        id: 'art-1',
-        title: 'Tips: Mejora la imagen de tu marca',
-        date: '2026-10-07',
-        summary: 'Sigue estas recomendaciones y mejora la imagen de tu marca.',
-        content: 'Utiliza logotipos en alta resolución, colores coherentes con tu identidad corporativa y regalos útiles que acompañen el día a día de tus clientes.',
-        image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80'
-      },
-      {
-        id: 'art-2',
-        title: 'Divertidamente relajados: artículos antiestrés',
-        date: '2026-10-07',
-        summary: 'Conoce los beneficios de los artículos antiestrés.',
-        content: 'Los artículos antiestrés mantienen tu marca visible en escritorios y oficinas mientras brindan un detalle funcional y memorable.',
-        image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80'
-      },
-      {
-        id: 'art-3',
-        title: 'Enamora con tu marca: Consejos para elegir tu merch ideal',
-        date: '2026-10-04',
-        summary: 'Encuentra los artículos publicitarios que buscabas con Ashley Details.',
-        content: 'Combina prendas de algodón reactivo o spum con tazas y tomatodos personalizados según la temporada o campaña de tu negocio.',
-        image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80'
-      }
-    ];
-
-    function loadStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    function saveStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch {}
-    }
 
     const state = {
       view: 'catalog',
-      categoryTree: loadStorage('ads_cat_tree_v4', INITIAL_CATEGORY_TREE),
-      products: loadStorage('ads_products_v5', INITIAL_PRODUCTS),
-      orders: loadStorage('ads_orders_v6', INITIAL_ORDERS),
-      storeContact: loadStorage('ads_store_contact_v1', INITIAL_STORE_CONTACT),
-      adminCreds: loadStorage('ads_admin_creds_v1', INITIAL_ADMIN_CREDS),
-      featuredItems: loadStorage('ads_featured_v1', INITIAL_FEATURED_ITEMS),
-      articles: loadStorage('ads_articles_v1', INITIAL_ARTICLES),
-      articleOffset: 0,
-      selectedArticleId: null,
-      shippingBanner: loadStorage('ads_shipping_banner_v1', INITIAL_SHIPPING_BANNER),
-      brandLogo: loadStorage('ads_brand_logo_v1', DEFAULT_LOGO_SVG_DATA),
-      faviconImage: loadStorage('ads_favicon_v1', DEFAULT_LOGO_SVG_DATA),
-      bannerSlides: loadStorage('ads_banner_slides_v1', INITIAL_BANNER_SLIDES),
+      categoryTree: { Ropa: ['Polos'], Tazas: ['Taza Blanca 11oz', 'Taza Mágica 11oz'] },
+      products: INITIAL_PRODUCTS,
+      orders: [],
+      cart: [],
+      storeContact: { phone: '+51 987 654 321', email: 'pedidos@ashleydetails.pe', shippingMethods: 'Olva / Shalom', paymentMethods: 'Yape / BCP' },
+      adminCreds: { user: 'admin', pass: '1234' },
+      featuredItems: [
+        { id: 'f1', title: 'Identificador De Maletas', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80', productId: 'polo-algodon' },
+        { id: 'f2', title: 'Taza Mágica Neón', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=500&q=80', productId: 'taza-magica' }
+      ],
+      articles: [
+        { id: 'a1', title: 'Tips: Mejora la imagen de tu marca', date: '2026-10-07', summary: 'Recomendaciones corporativas.', content: 'Usa prendas reactivas y regalos útiles.', image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80' }
+      ],
+      bannerSlides: [
+        { id: 'b1', title: 'Polos y Regalos Personalizados', subtitle: 'Calidad Premium DTF y Sublimación', image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=1400&q=80' }
+      ],
+      shippingBanner: { title: 'ENVIAMOS REGALOS PERSONALIZADOS PARA TODO EL PERÚ', description: 'Envíos rápidos a todas las provincias de Perú.', image: 'https://images.unsplash.com/photo-1526778537897-66e6f6b4b38b?w=800&q=80' },
       bannerIndex: 0,
       selectedCategory: 'Todos',
       selectedSubcategory: 'Todas',
@@ -506,1928 +190,213 @@
       trackCode: '',
       foundOrder: null,
       isAdmin: false,
-      newCategoryName: '',
-      newSubcategoryCategory: '',
-      newSubcategoryName: '',
-      newProductForm: {
-        name: '',
-        category: 'Ropa',
-        subcategory: 'Polos',
-        priceUnit: 20,
-        priceBulk: 15,
-        bulkMin: 3,
-        badge: 'Nuevo',
-        image: '',
-        description: ''
-      },
       previewProductId: null,
-      previewImageIdx: 0,
       previewFabricId: 'reactivo_20',
-      trackedSelectedStage: null,
-      orderModalState: {
-        productId: null,
-        fabricId: 'reactivo_20',
-        qty: '1',
-        clientName: '',
-        clientPhone: '',
-        customText: '',
-        lastCode: ''
-      }
+      orderModalState: { productId: null, fabricId: 'reactivo_20', qty: '1', clientName: '', clientPhone: '', customText: '' }
     };
 
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function showToast(message, type = 'success') {
+    function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
       if (!container) return;
       const el = document.createElement('div');
-      const toneClass =
-        type === 'error'
-          ? 'bg-red-50 border-red-300 text-red-800'
-          : type === 'info'
-          ? 'bg-sky-50 border-sky-300 text-sky-900'
-          : 'bg-emerald-50 border-emerald-300 text-emerald-900';
-      el.className = `px-4 py-3 rounded shadow-xl border text-xs sm:text-sm font-bold ${toneClass}`;
-      el.textContent = message;
+      el.className = `px-4 py-3 rounded shadow-xl border text-xs font-bold ${type === 'error' ? 'bg-red-50 text-red-800 border-red-300' : 'bg-emerald-50 text-emerald-900 border-emerald-300'}`;
+      el.textContent = msg;
       container.appendChild(el);
-      setTimeout(() => {
-        el.remove();
-      }, 3200);
+      setTimeout(() => el.remove(), 3000);
     }
 
-    function normalizeImagesList(product) {
-      if (!product) return [FALLBACK_IMG];
-      const raw =
-        Array.isArray(product.images) && product.images.length > 0
-          ? product.images
-          : product.image
-          ? [product.image]
-          : [];
-      const clean = raw.map((u) => (typeof u === 'string' ? u.trim() : '')).filter(Boolean);
-      return clean.length > 0 ? clean.slice(0, MAX_PRODUCT_IMAGES) : [FALLBACK_IMG];
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function isPoloProduct(product) {
-      if (!product) return false;
-      if (product.isPolo) return true;
-      const text = `${product.name || ''} ${product.category || ''} ${product.subcategory || ''}`.toLowerCase();
-      return text.includes('polo');
+    function isPoloProduct(prod) {
+      return prod && (prod.isPolo || (prod.name + ' ' + prod.category).toLowerCase().includes('polo'));
     }
 
-    function getEnabledFabricsForProduct(product) {
-      const fp = product && product.fabricPrices ? product.fabricPrices : buildDefaultFabricConfig();
-      const enabled = FABRIC_TYPES.filter((ft) => Boolean(fp[ft.id] && fp[ft.id].enabled));
-      if (enabled.length > 0) return enabled;
-      return [FABRIC_TYPES[0]];
+    function getEnabledFabricsForProduct(prod) {
+      const fp = prod && prod.fabricPrices ? prod.fabricPrices : buildDefaultFabricConfig();
+      const enabled = FABRIC_TYPES.filter(ft => fp[ft.id] && fp[ft.id].enabled);
+      return enabled.length > 0 ? enabled : [FABRIC_TYPES[0]];
     }
 
-    function getActiveTierForQty(qty, tiers, fallbackBulk, fallbackUnit) {
+    function getPricingInfoForProduct(prod, qty, fabricId) {
+      if (!prod) return { unitBase: 0, bulkRef: 0, activePrice: 0, tiers: buildDefaultWholesaleTiers(0,0) };
       const nQty = Math.max(1, parseInt(qty, 10) || 1);
-      const sortedDesc = [...WHOLESALE_TIERS].sort((a, b) => b - a);
-      for (const tier of sortedDesc) {
-        if (nQty >= tier && tiers && Number(tiers[tier]) > 0) {
-          return { tier, price: Number(tiers[tier]), isWholesale: true };
-        }
-      }
-      return {
-        tier: null,
-        price: Number(fallbackUnit) || Number(fallbackBulk) || 0,
-        isWholesale: false
-      };
-    }
-
-    function getPricingInfoForProduct(product, qty, fabricId) {
-      if (!product) {
-        return { unitBase: 0, bulkRef: 0, activePrice: 0, activeTier: null, isWholesale: false, tiers: buildDefaultWholesaleTiers(0, 0) };
-      }
-      const nQty = Math.max(1, parseInt(qty, 10) || 1);
-      if (isPoloProduct(product)) {
-        const fp = product.fabricPrices || buildDefaultFabricConfig();
-        const enabledList = getEnabledFabricsForProduct(product);
-        const chosenId = fp[fabricId] && fp[fabricId].enabled ? fabricId : enabledList[0].id;
-        const fab = fp[chosenId] || { unit: product.priceUnit || 25, bulk: product.priceBulk || 18, tiers: buildDefaultWholesaleTiers(product.priceUnit || 25, product.priceBulk || 18) };
+      if (isPoloProduct(prod)) {
+        const fp = prod.fabricPrices || buildDefaultFabricConfig();
+        const fab = fp[fabricId] || fp['reactivo_20'] || { unit: 25, bulk: 18, tiers: buildDefaultWholesaleTiers(25,18) };
         const tiers = fab.tiers || buildDefaultWholesaleTiers(fab.unit, fab.bulk);
-        const tierInfo = getActiveTierForQty(nQty, tiers, fab.bulk, fab.unit);
-        return {
-          fabricId: chosenId,
-          unitBase: Number(fab.unit) || 0,
-          bulkRef: Number(fab.bulk) || 0,
-          activePrice: tierInfo.price,
-          activeTier: tierInfo.tier,
-          isWholesale: tierInfo.isWholesale,
-          tiers
-        };
+        let activePrice = fab.unit;
+        for (const t of [...WHOLESALE_TIERS].sort((a,b)=>b-a)) {
+          if (nQty >= t && tiers[t]) { activePrice = tiers[t]; break; }
+        }
+        return { fabricId, unitBase: fab.unit, bulkRef: fab.bulk, activePrice, tiers };
       }
-      const tiers = product.wholesaleTiers || buildDefaultWholesaleTiers(product.priceUnit, product.priceBulk);
-      const tierInfo = getActiveTierForQty(nQty, tiers, product.priceBulk, product.priceUnit);
-      return {
-        fabricId: '',
-        unitBase: Number(product.priceUnit) || 0,
-        bulkRef: Number(product.priceBulk) || 0,
-        activePrice: tierInfo.price,
-        activeTier: tierInfo.tier,
-        isWholesale: tierInfo.isWholesale,
-        tiers
-      };
-    }
-
-    function getUnitPriceForProduct(product, qty, fabricId) {
-      return getPricingInfoForProduct(product, qty, fabricId).activePrice;
-    }
-
-    function generateUniqueOrderCode() {
-      const used = new Set(state.orders.map((o) => String(o.id).toUpperCase()));
-      let code = '';
-      let tries = 0;
-      do {
-        code = `ADS-${Math.floor(1000 + Math.random() * 9000)}`;
-        tries += 1;
-      } while (used.has(code) && tries < 60);
-      return code;
-    }
-
-    function setActiveView(nextView) {
-      state.view = nextView;
-      if (nextView !== 'catalog') {
-        state.showCategoriesPanel = false;
+      const tiers = prod.wholesaleTiers || buildDefaultWholesaleTiers(prod.priceUnit, prod.priceBulk);
+      let activePrice = prod.priceUnit;
+      for (const t of [...WHOLESALE_TIERS].sort((a,b)=>b-a)) {
+        if (nQty >= t && tiers[t]) { activePrice = tiers[t]; break; }
       }
+      return { fabricId: '', unitBase: prod.priceUnit, bulkRef: prod.priceBulk, activePrice, tiers };
+    }
+
+    function setActiveView(view) {
+      state.view = view;
       renderApp();
     }
 
     function updateHeaderOrderCount() {
       const el = document.getElementById('header-order-count');
       if (!el) return;
-      const totalItems = Array.isArray(state.orders)
-        ? state.orders.reduce((sum, o) => sum + Math.max(1, parseInt(o.qty, 10) || 1), 0)
-        : 0;
-      el.textContent = `${totalItems} item(s)`;
+      const totalCount = state.cart.reduce((s, i) => s + (parseInt(i.qty, 10) || 1), 0);
+      el.textContent = `${totalCount} item(s)`;
     }
 
-    function navigateTopMenu(section) {
-      if (section === 'inicio') {
-        state.view = 'catalog';
-        state.showCategoriesPanel = false;
-        state.selectedCategory = 'Todos';
-        state.selectedSubcategory = 'Todas';
-        renderApp();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (section === 'productos') {
-        state.view = 'catalog';
-        state.showCategoriesPanel = true;
-        renderApp();
-        setTimeout(() => {
-          document.getElementById('productos-categories-section')?.scrollIntoView({ behavior: 'smooth' });
-        }, 50);
-      } else if (section === 'ofertas' || section === 'catalogos') {
-        state.view = 'catalog';
-        state.showCategoriesPanel = false;
-        state.selectedCategory = 'Todos';
-        state.selectedSubcategory = 'Todas';
-        renderApp();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (section === 'trabajos') {
-        state.view = 'catalog';
-        renderApp();
-        setTimeout(() => {
-          document.getElementById('catalog-products-section')?.scrollIntoView({ behavior: 'smooth' });
-        }, 50);
-      } else if (section === 'contacto') {
-        document.querySelector('footer')?.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-
-    function prevBannerSlide() {
-      const slides = state.bannerSlides && state.bannerSlides.length ? state.bannerSlides : INITIAL_BANNER_SLIDES;
-      state.bannerIndex = (state.bannerIndex - 1 + slides.length) % slides.length;
-      renderApp();
-    }
-
-    function nextBannerSlide() {
-      const slides = state.bannerSlides && state.bannerSlides.length ? state.bannerSlides : INITIAL_BANNER_SLIDES;
-      state.bannerIndex = (state.bannerIndex + 1) % slides.length;
-      renderApp();
-    }
-
-    function setBannerSlide(idx) {
-      const slides = state.bannerSlides && state.bannerSlides.length ? state.bannerSlides : INITIAL_BANNER_SLIDES;
-      state.bannerIndex = Math.max(0, Math.min(idx, slides.length - 1));
-      renderApp();
-    }
-
-    function readImageAsDataUrl(file, onDone) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          onDone(reader.result);
-        }
+    function addToCart(prodId, fabricId, qty, customText) {
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+      const pricing = getPricingInfoForProduct(prod, qty, fabricId);
+      const fabObj = FABRIC_TYPES.find(f => f.id === fabricId);
+      const newItem = {
+        cartId: 'cart-' + Date.now(),
+        productId: prod.id,
+        name: prod.name,
+        fabricLabel: fabObj ? fabObj.label : '',
+        qty: parseInt(qty, 10) || 1,
+        unitPrice: pricing.activePrice,
+        totalPrice: +(pricing.activePrice * qty).toFixed(2),
+        customText: customText || 'Coordinar detalle por WhatsApp',
+        image: prod.image || FALLBACK_IMG
       };
-      reader.readAsDataURL(file);
-    }
-
-    function resizeImageProportionally(sourceOrFile, maxW, maxH, onDone) {
-      const processDataUrl = (dataUrl) => {
-        const img = new Image();
-        img.onload = () => {
-          const natW = img.naturalWidth || maxW;
-          const natH = img.naturalHeight || maxH;
-          const ratio = Math.min(maxW / natW, maxH / natH, 1);
-          const targetW = Math.max(1, Math.round(natW * ratio));
-          const targetH = Math.max(1, Math.round(natH * ratio));
-          const canvas = document.createElement('canvas');
-          canvas.width = targetW;
-          canvas.height = targetH;
-          const ctx = canvas.getContext('2d');
-          if (ctx) {
-            ctx.clearRect(0, 0, targetW, targetH);
-            ctx.drawImage(img, 0, 0, targetW, targetH);
-            try {
-              onDone(canvas.toDataURL('image/png'), `${targetW}x${targetH}px`);
-              return;
-            } catch {}
-          }
-          onDone(dataUrl, `${natW}x${natH}px`);
-        };
-        img.onerror = () => onDone(dataUrl, `${maxW}x${maxH}px`);
-        img.src = dataUrl;
-      };
-
-      if (sourceOrFile instanceof File) {
-        readImageAsDataUrl(sourceOrFile, processDataUrl);
-      } else if (typeof sourceOrFile === 'string' && sourceOrFile.trim()) {
-        processDataUrl(sourceOrFile.trim());
-      }
-    }
-
-    function applyBrandLogoAndFavicon() {
-      const logoSrc = state.brandLogo || DEFAULT_LOGO_SVG_DATA;
-      document.querySelectorAll('[data-brand-logo-slot]').forEach((slot) => {
-        const img = document.createElement('img');
-        img.src = logoSrc;
-        img.alt = 'Ashley Details Store';
-        img.className = 'h-full w-auto max-w-full object-contain';
-        img.onerror = function () {
-          this.onerror = null;
-          this.src = DEFAULT_LOGO_SVG_DATA;
-        };
-        slot.replaceChildren(img);
-      });
-      const favEl = document.getElementById('dynamic-favicon');
-      if (favEl) {
-        favEl.setAttribute('href', state.faviconImage || logoSrc);
-      }
-    }
-
-    function handleBrandLogoFile(file) {
-      if (!file) return;
-      resizeImageProportionally(file, LOGO_SIZE_SPECS.width, LOGO_SIZE_SPECS.height, (resizedUrl, dims) => {
-        state.brandLogo = resizedUrl;
-        saveStorage('ads_brand_logo_v1', state.brandLogo);
-        applyBrandLogoAndFavicon();
-        showToast(`Logotipo redimensionado (${dims}) y aplicado sin deformar.`, 'success');
-        renderApp();
-      });
-    }
-
-    function applyBrandLogoFromUrl() {
-      const raw = (state.brandLogo || '').trim();
-      if (!raw) return showToast('Ingresa una URL o sube un archivo JPEG/PNG para el logotipo.', 'error');
-      resizeImageProportionally(raw, LOGO_SIZE_SPECS.width, LOGO_SIZE_SPECS.height, (resizedUrl, dims) => {
-        state.brandLogo = resizedUrl;
-        saveStorage('ads_brand_logo_v1', state.brandLogo);
-        applyBrandLogoAndFavicon();
-        showToast(`Logotipo actualizado (${dims}).`, 'success');
-        renderApp();
-      });
-    }
-
-    function resetBrandLogo() {
-      state.brandLogo = DEFAULT_LOGO_SVG_DATA;
-      saveStorage('ads_brand_logo_v1', state.brandLogo);
-      applyBrandLogoAndFavicon();
-      showToast('Logotipo restaurado por defecto.', 'info');
-      renderApp();
-    }
-
-    function handleFaviconFile(file) {
-      if (!file) return;
-      resizeImageProportionally(file, FAVICON_SIZE_SPECS.width, FAVICON_SIZE_SPECS.height, (resizedUrl, dims) => {
-        state.faviconImage = resizedUrl;
-        saveStorage('ads_favicon_v1', state.faviconImage);
-        applyBrandLogoAndFavicon();
-        showToast(`Favicon redimensionado (${dims}) y actualizado.`, 'success');
-        renderApp();
-      });
-    }
-
-    function applyFaviconFromUrl() {
-      const raw = (state.faviconImage || '').trim();
-      if (!raw) return showToast('Ingresa una URL o sube un archivo JPEG/PNG para el favicon.', 'error');
-      resizeImageProportionally(raw, FAVICON_SIZE_SPECS.width, FAVICON_SIZE_SPECS.height, (resizedUrl, dims) => {
-        state.faviconImage = resizedUrl;
-        saveStorage('ads_favicon_v1', state.faviconImage);
-        applyBrandLogoAndFavicon();
-        showToast(`Favicon actualizado (${dims}).`, 'success');
-        renderApp();
-      });
-    }
-
-    setInterval(() => {
-      if (state.view === 'catalog' && Array.isArray(state.bannerSlides) && state.bannerSlides.length > 1) {
-        state.bannerIndex = (state.bannerIndex + 1) % state.bannerSlides.length;
-        renderApp();
-      }
-    }, 4500);
-
-    function renderCatalogView() {
-      const allCategories = [
-        ...new Set([
-          ...Object.keys(state.categoryTree || {}),
-          ...(state.products || []).map((p) => p.category).filter(Boolean)
-        ])
-      ];
-
-      const term = (state.searchTerm || '').trim().toLowerCase();
-      const filtered = (state.products || []).filter((p) => {
-        const matchCat = state.selectedCategory === 'Todos' || p.category === state.selectedCategory;
-        const matchSub =
-          state.selectedCategory === 'Todos' ||
-          state.selectedSubcategory === 'Todas' ||
-          p.subcategory === state.selectedSubcategory;
-        const matchSearch =
-          !term ||
-          String(p.name || '').toLowerCase().includes(term) ||
-          String(p.description || '').toLowerCase().includes(term) ||
-          String(p.category || '').toLowerCase().includes(term) ||
-          String(p.subcategory || '').toLowerCase().includes(term);
-        return matchCat && matchSub && matchSearch;
-      });
-
-      const slides = state.bannerSlides && state.bannerSlides.length ? state.bannerSlides : INITIAL_BANNER_SLIDES;
-      const safeIdx = state.bannerIndex % slides.length;
-      const currentSlide = slides[safeIdx] || slides[0];
-      const featured = state.featuredItems && state.featuredItems.length ? state.featuredItems : INITIAL_FEATURED_ITEMS;
-      const articles = state.articles && state.articles.length ? state.articles : INITIAL_ARTICLES;
-      const startArt = state.articleOffset % Math.max(1, articles.length);
-      const visibleArticles =
-        articles.length <= 3
-          ? articles
-          : [0, 1, 2].map((offset) => articles[(startArt + offset) % articles.length]);
-      const activeArticle = articles.find((a) => a.id === state.selectedArticleId) || null;
-      const shipBanner = state.shippingBanner || INITIAL_SHIPPING_BANNER;
-
-      return `
-        <div class="space-y-10">
-          <!-- Banner Principal con Movimiento -->
-          <section class="relative overflow-hidden border border-neutral-200 bg-[#f7f4eb] shadow-sm">
-            <div class="relative h-56 sm:h-72 md:h-96 w-full">
-              <img
-                src="${escapeHtml(currentSlide.image)}"
-                alt="${escapeHtml(currentSlide.title)}"
-                onerror="this.src='${FALLBACK_IMG}'"
-                class="w-full h-full object-cover transition-all duration-500"
-              />
-              <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-transparent flex items-center">
-                <div class="px-10 sm:px-14 max-w-xl space-y-2.5">
-                  <h2 class="text-2xl sm:text-4xl md:text-5xl font-black text-[#582388] leading-tight">
-                    ${escapeHtml(currentSlide.title)}
-                  </h2>
-                  <p class="inline-block bg-[#facc15] text-[#0d1b2a] font-bold text-xs sm:text-sm px-3 py-1">
-                    ${escapeHtml(currentSlide.subtitle)}
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onclick="prevBannerSlide()"
-                aria-label="Anterior"
-                class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-neutral-700/70 hover:bg-[#582388] text-white flex items-center justify-center text-base font-bold transition"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                onclick="nextBannerSlide()"
-                aria-label="Siguiente"
-                class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-neutral-700/70 hover:bg-[#582388] text-white flex items-center justify-center text-base font-bold transition"
-              >
-                ›
-              </button>
-
-              <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2">
-                ${slides
-                  .map(
-                    (_, i) => `
-                      <button
-                        type="button"
-                        onclick="setBannerSlide(${i})"
-                        aria-label="Slide ${i + 1}"
-                        class="w-2.5 h-2.5 rounded-full transition ${
-                          i === safeIdx ? 'bg-neutral-800 scale-110' : 'bg-neutral-500/60 hover:bg-neutral-700'
-                        }"
-                      ></button>
-                    `
-                  )
-                  .join('')}
-              </div>
-            </div>
-          </section>
-
-          ${
-            state.showCategoriesPanel
-              ? `<section id="productos-categories-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                   <aside class="lg:col-span-3 bg-white border border-neutral-300 shadow-xs">
-                     <div class="bg-[#6b2ea3] text-white px-4 py-3 flex items-center justify-between font-bold text-xs uppercase tracking-wider">
-                       <span>☰ CATEGORÍAS</span>
-                       <div class="flex items-center gap-2">
-                         ${
-                           state.selectedCategory !== 'Todos' || state.selectedSubcategory !== 'Todas'
-                             ? `<button type="button" onclick="state.selectedCategory='Todos'; state.selectedSubcategory='Todas'; renderApp();" class="text-[10px] underline uppercase text-purple-100 hover:text-white">Ver todo</button>`
-                             : ''
-                         }
-                         <button type="button" onclick="state.showCategoriesPanel=false; renderApp();" class="text-[10px] underline uppercase text-purple-100 hover:text-white">Ocultar</button>
-                       </div>
-                     </div>
-                     <ul class="divide-y divide-neutral-200 text-xs">
-                       ${allCategories
-                         .map((cat) => {
-                           const subs = [
-                             ...new Set([
-                               ...(state.categoryTree[cat] || []),
-                               ...(state.products || [])
-                                 .filter((p) => p.category === cat && p.subcategory)
-                                 .map((p) => p.subcategory)
-                             ])
-                           ];
-                           const isCatSelected = state.selectedCategory === cat;
-                           return `
-                             <li>
-                               <button
-                                 type="button"
-                                 onclick="state.selectedCategory='${escapeHtml(cat)}'; state.selectedSubcategory='Todas'; renderApp();"
-                                 class="w-full px-4 py-2.5 flex items-center justify-between text-left uppercase tracking-wide transition ${
-                                   isCatSelected
-                                     ? 'bg-purple-50 text-[#582388] font-bold'
-                                     : 'text-neutral-700 hover:bg-neutral-50'
-                                 }"
-                               >
-                                 <span>${escapeHtml(cat)}</span>
-                                 <span class="text-neutral-400 text-sm leading-none">${subs.length > 0 ? (isCatSelected ? '▾' : '›') : '›'}</span>
-                               </button>
-                             </li>
-                           `;
-                         })
-                         .join('')}
-                     </ul>
-                   </aside>
-
-                   <div class="lg:col-span-9 space-y-5">
-                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-200 pb-3">
-                       <h2 class="text-lg sm:text-xl font-black text-[#582388] uppercase tracking-wide">
-                         CATEGORÍAS DE PRODUCTOS
-                       </h2>
-                       <input
-                         type="text"
-                         value="${escapeHtml(state.searchTerm)}"
-                         oninput="state.searchTerm = this.value; renderApp();"
-                         placeholder="Buscar categoría o producto..."
-                         class="w-full sm:w-64 bg-white border border-neutral-300 focus:border-[#6b2ea3] px-3 py-2 text-xs text-[#0d1b2a] focus:outline-none"
-                       />
-                     </div>
-
-                     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                       ${allCategories
-                         .map((cat) => {
-                           const catProd = (state.products || []).find((p) => p.category === cat);
-                           const catImg = catProd ? normalizeImagesList(catProd)[0] : FALLBACK_IMG;
-                           return `
-                             <div class="bg-white border border-neutral-200 p-2.5 flex flex-col justify-between shadow-2xs hover:shadow-sm transition">
-                               <button
-                                 type="button"
-                                 onclick="openCategoryOrProductPreview('${escapeHtml(cat)}', '${catProd ? escapeHtml(catProd.id) : ''}')"
-                                 class="text-center space-y-2.5 w-full"
-                               >
-                                 <div class="aspect-[4/3] w-full overflow-hidden bg-[#f4f6f8] border border-neutral-200">
-                                   <img
-                                     src="${escapeHtml(catImg)}"
-                                     alt="${escapeHtml(cat)}"
-                                     onerror="this.src='${FALLBACK_IMG}'"
-                                     class="w-full h-full object-cover"
-                                   />
-                                 </div>
-                                 <span class="block text-xs sm:text-sm font-medium text-[#0d1b2a] truncate">
-                                   ${escapeHtml(cat)}
-                                 </span>
-                               </button>
-                             </div>
-                           `;
-                         })
-                         .join('')}
-                     </div>
-                   </div>
-                 </section>`
-              : ''
-          }
-
-          ${
-            !state.showCategoriesPanel
-              ? `<section class="space-y-6">
-                   <div class="text-center">
-                     <h2 class="text-lg sm:text-2xl font-black text-[#1f2937] uppercase tracking-wider">
-                       PRODUCTOS DESTACADOS
-                     </h2>
-                     <div class="w-10 h-0.5 bg-[#582388] mx-auto mt-2"></div>
-                   </div>
-
-                   <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
-                     ${featured
-                       .map((item) => {
-                         const targetProd =
-                           (state.products || []).find((p) => p.id === item.productId) ||
-                           (state.products || [])[0];
-                         const pricing = getPricingInfoForProduct(targetProd, 1, 'reactivo_20');
-                         return `
-                           <button
-                             type="button"
-                             onclick="openFeaturedItemPreview('${escapeHtml(item.id)}')"
-                             class="bg-white border border-neutral-200 hover:border-[#6b2ea3] p-3 flex flex-col items-center justify-between text-center shadow-2xs hover:shadow-sm transition group"
-                           >
-                             <div class="w-full h-24 sm:h-28 flex items-center justify-center overflow-hidden mb-2">
-                               <img
-                                 src="${escapeHtml(item.image)}"
-                                 alt="${escapeHtml(item.title)}"
-                                 onerror="this.src='${FALLBACK_IMG}'"
-                                 class="max-h-full max-w-full object-contain group-hover:scale-105 transition"
-                               />
-                             </div>
-                             <span class="text-[11px] sm:text-xs font-bold text-[#1f2937] leading-snug line-clamp-2">
-                               ${escapeHtml(item.title)}
-                             </span>
-                             ${
-                               targetProd
-                                 ? `<span class="mt-1 text-[10px] font-extrabold text-[#6b2ea3]">
-                                      S/ ${pricing.unitBase.toFixed(2)} · Mayor S/ ${pricing.bulkRef.toFixed(2)}
-                                    </span>`
-                                 : ''
-                             }
-                           </button>
-                         `;
-                       })
-                       .join('')}
-                   </div>
-                 </section>
-
-                 <section class="-mx-4 px-4 py-10 bg-[#ece9ef] border-t border-b border-neutral-200 space-y-6">
-                   <div class="max-w-7xl mx-auto space-y-6">
-                     <div class="text-center">
-                       <h2 class="text-lg sm:text-2xl font-black text-[#1f2937] uppercase tracking-wider">
-                         ÚLTIMOS ARTÍCULOS
-                       </h2>
-                       <div class="w-10 h-0.5 bg-[#582388] mx-auto mt-2"></div>
-                     </div>
-
-                     <div class="flex items-center justify-end gap-1.5">
-                       <button
-                         type="button"
-                         onclick="state.articleOffset = (state.articleOffset - 1 + ${articles.length}) % ${Math.max(1, articles.length)}; renderApp();"
-                         aria-label="Artículos anteriores"
-                         class="w-7 h-7 bg-neutral-300 hover:bg-[#582388] text-neutral-700 hover:text-white text-xs font-bold flex items-center justify-center transition"
-                       >
-                         ‹
-                       </button>
-                       <button
-                         type="button"
-                         onclick="state.articleOffset = (state.articleOffset + 1) % ${Math.max(1, articles.length)}; renderApp();"
-                         aria-label="Siguientes artículos"
-                         class="w-7 h-7 bg-neutral-300 hover:bg-[#582388] text-neutral-700 hover:text-white text-xs font-bold flex items-center justify-center transition"
-                       >
-                         ›
-                       </button>
-                     </div>
-
-                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                       ${visibleArticles
-                         .map(
-                           (art) => `
-                             <article
-                               onclick="openArticleItemPreview('${escapeHtml(art.id)}')"
-                               class="bg-white border border-neutral-200 hover:border-[#6b2ea3] flex flex-col justify-between shadow-2xs hover:shadow-sm overflow-hidden cursor-pointer transition group"
-                             >
-                               <div>
-                                 <div class="h-44 sm:h-48 w-full overflow-hidden bg-neutral-100">
-                                   <img
-                                     src="${escapeHtml(art.image)}"
-                                     alt="${escapeHtml(art.title)}"
-                                     onerror="this.src='${FALLBACK_IMG}'"
-                                     class="w-full h-full object-cover group-hover:scale-105 transition"
-                                   />
-                                 </div>
-                                 <div class="p-4 space-y-2">
-                                   <h3 class="text-sm sm:text-base font-medium text-[#582388] leading-snug">
-                                     ${escapeHtml(art.title)}
-                                   </h3>
-                                   <div class="border-t border-neutral-200 pt-2">
-                                     <span class="block text-[11px] text-neutral-400 mb-1">${escapeHtml(art.date)}</span>
-                                     <p class="text-xs text-neutral-600 leading-relaxed">${escapeHtml(art.summary)}</p>
-                                   </div>
-                                 </div>
-                               </div>
-                               <div class="px-4 pb-4 pt-1 flex items-center justify-between gap-2">
-                                 <button
-                                   type="button"
-                                   onclick="event.stopPropagation(); openArticleItemPreview('${escapeHtml(art.id)}');"
-                                   class="bg-[#6b2ea3] hover:bg-[#582388] text-white text-xs font-semibold px-3.5 py-2 transition"
-                                 >
-                                   Leer más
-                                 </button>
-                                 <span class="text-[11px] font-bold text-[#00a8e8]">Ver detalle y precios</span>
-                               </div>
-                             </article>
-                           `
-                         )
-                         .join('')}
-                     </div>
-
-                     ${
-                       activeArticle
-                         ? `<div class="bg-white border border-[#6b2ea3] p-5 sm:p-6 shadow-sm space-y-3">
-                              <div class="flex items-start justify-between gap-4 border-b border-neutral-200 pb-3">
-                                <div>
-                                  <span class="text-[11px] font-bold text-[#6b2ea3] uppercase">${escapeHtml(activeArticle.date)}</span>
-                                  <h3 class="text-base sm:text-lg font-black text-[#0d1b2a]">${escapeHtml(activeArticle.title)}</h3>
-                                </div>
-                                <button type="button" onclick="state.selectedArticleId = null; renderApp();" class="bg-[#0d1b2a] text-white text-xs font-bold uppercase px-3 py-1.5">
-                                  Cerrar
-                                </button>
-                              </div>
-                              <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed">${escapeHtml(activeArticle.content)}</p>
-                            </div>`
-                         : ''
-                     }
-                   </div>
-                 </section>
-
-                 <section class="bg-[#46363c] text-white rounded-2xl p-6 sm:p-10 shadow-md">
-                   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
-                     <div class="lg:col-span-6 space-y-4">
-                       <h2 class="text-2xl sm:text-4xl font-black uppercase tracking-tight leading-[1.08] text-white">
-                         ${escapeHtml(shipBanner.title)}
-                       </h2>
-                       <p class="text-xs sm:text-sm text-neutral-100/95 leading-relaxed max-w-xl">
-                         ${escapeHtml(shipBanner.description)}
-                       </p>
-                     </div>
-                     <div class="lg:col-span-6">
-                       <div class="w-full h-52 sm:h-64 md:h-72 rounded-xl overflow-hidden bg-[#35282d] border border-white/10 relative">
-                         <img
-                           src="${escapeHtml(shipBanner.image)}"
-                           alt="${escapeHtml(shipBanner.title)}"
-                           onerror="this.src='${FALLBACK_IMG}'"
-                           class="w-full h-full object-cover"
-                         />
-                         <div class="absolute bottom-3 left-3 bg-[#0d1b2a]/80 backdrop-blur-xs border border-white/15 rounded-lg px-3 py-2 h-12 flex items-center" data-brand-logo-slot>
-                           <svg viewBox="0 0 360 135" class="h-full w-auto text-white fill-current" role="img" aria-label="Ashley Details Store">
-                             <path d="M188 18c-8-12-26-10-24 4 1 8 10 12 21 15 11-3 20-7 21-15 2-14-16-16-18-4zm-3 22h-44l-7 8h51V40zm10 0h44l7 8h-51V40z" />
-                             <text x="16" y="88" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="900" font-size="68" letter-spacing="-1">Ashley</text>
-                             <text x="46" y="114" font-family="'Inter', sans-serif" font-style="normal" font-weight="800" font-size="22" letter-spacing="4">DETAILS STORE</text>
-                             <path d="M18 124h142l12-6 12 6 12-6 12 6h142l-138 3-12-3-12 3-12-3H18z" />
-                           </svg>
-                         </div>
-                       </div>
-                     </div>
-                   </div>
-                 </section>`
-              : `<section id="catalog-products-section">
-                   ${
-                     filtered.length === 0
-                       ? `<div class="bg-[#f4f6f8] border border-neutral-200 p-10 text-center space-y-2">
-                            <p class="text-sm font-bold text-[#0d1b2a]">No se encontraron productos con ese filtro.</p>
-                            <button type="button" onclick="state.selectedCategory = 'Todos'; state.selectedSubcategory = 'Todas'; state.searchTerm = ''; renderApp();" class="bg-[#6b2ea3] text-white text-xs font-bold uppercase px-4 py-2">
-                              Restablecer Filtros
-                            </button>
-                          </div>`
-                       : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                            ${filtered
-                              .map((prod) => {
-                                const imgs = normalizeImagesList(prod);
-                                const cover = imgs[0] || FALLBACK_IMG;
-                                const pricing = getPricingInfoForProduct(prod, 1, 'reactivo_20');
-                                return `
-                                  <article class="bg-white border border-neutral-200 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-                                    <div>
-                                      <div class="relative aspect-square bg-[#f4f6f8] overflow-hidden border-b border-neutral-200 cursor-pointer" onclick="openProductPreview('${escapeHtml(prod.id)}')">
-                                        <img
-                                          src="${escapeHtml(cover)}"
-                                          alt="${escapeHtml(prod.name)}"
-                                          onerror="this.src='${FALLBACK_IMG}'"
-                                          class="w-full h-full object-cover hover:scale-105 transition duration-300"
-                                        />
-                                        <span class="absolute top-3 left-3 bg-[#6b2ea3] text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1">
-                                          ${escapeHtml(prod.badge || 'Personalizado')}
-                                        </span>
-                                      </div>
-
-                                      <div class="p-4 sm:p-5 space-y-3">
-                                        <h3 class="text-base sm:text-lg font-black text-[#0d1b2a] leading-snug">
-                                          ${escapeHtml(prod.name)}
-                                        </h3>
-                                        <p class="text-xs text-neutral-600 line-clamp-2">
-                                          ${escapeHtml(prod.description)}
-                                        </p>
-                                        <div class="bg-[#f4f6f8] border border-neutral-200 p-3 grid grid-cols-2 gap-2 text-center">
-                                          <div class="border-r border-neutral-300 pr-1">
-                                            <span class="block text-[10px] uppercase font-bold text-neutral-500">Unidad</span>
-                                            <span class="text-sm sm:text-base font-black text-[#0d1b2a]">S/ ${pricing.unitBase.toFixed(2)}</span>
-                                          </div>
-                                          <div class="pl-1">
-                                            <span class="block text-[10px] uppercase font-bold text-[#6b2ea3]">Mayor (3+)</span>
-                                            <span class="text-sm sm:text-base font-black text-emerald-700">S/ ${pricing.bulkRef.toFixed(2)}</span>
-                                          </div>
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <div class="p-4 pt-0 grid grid-cols-2 gap-2">
-                                      <button
-                                        type="button"
-                                        onclick="openProductPreview('${escapeHtml(prod.id)}')"
-                                        class="bg-neutral-100 hover:bg-neutral-200 text-[#0d1b2a] font-bold uppercase text-[11px] py-2.5 transition text-center"
-                                      >
-                                        Ver
-                                      </button>
-                                      <button
-                                        type="button"
-                                        onclick="openOrderModal('${escapeHtml(prod.id)}')"
-                                        class="bg-[#6b2ea3] hover:bg-[#582388] text-white font-bold uppercase text-[11px] py-2.5 transition text-center"
-                                      >
-                                        Personalizar y Comprar
-                                      </button>
-                                    </div>
-                                  </article>
-                                `;
-                              })
-                              .join('')}
-                          </div>`
-                   }
-                 </section>`
-          }
-        </div>
-      `;
-    }
-
-    function applyStoreContactInfo() {
-      const c = state.storeContact || INITIAL_STORE_CONTACT;
-      const headerEl = document.getElementById('header-contact-info');
-      if (headerEl) {
-        headerEl.innerHTML = `
-          <span>Cel: ${escapeHtml(c.phone)}</span>
-          <span class="hidden sm:inline">Email: ${escapeHtml(c.email)}</span>
-        `;
-      }
-      const footerEl = document.getElementById('footer-contact-info');
-      if (footerEl) {
-        footerEl.innerHTML = `
-          <h4 class="text-white font-black uppercase tracking-wider text-sm">
-            Contacto y Envíos
-          </h4>
-          <p class="text-slate-400">WhatsApp: ${escapeHtml(c.phone)}</p>
-          <p class="text-slate-400">Envíos: ${escapeHtml(c.shippingMethods)}</p>
-          <p class="text-slate-400">Pagos: ${escapeHtml(c.paymentMethods)}</p>
-        `;
-      }
-    }
-
-    function saveStoreContactSettings(e) {
-      e.preventDefault();
-      saveStorage('ads_store_contact_v1', state.storeContact);
-      applyStoreContactInfo();
-      showToast('Datos de contacto y envíos actualizados.', 'success');
-      renderApp();
-    }
-
-    function saveAdminCredsSettings(e) {
-      e.preventDefault();
-      if (!state.adminCreds.user.trim() || !state.adminCreds.pass.trim()) {
-        return showToast('Ingresa usuario y contraseña válidos.', 'error');
-      }
-      saveStorage('ads_admin_creds_v1', state.adminCreds);
-      showToast('Credenciales de Administrador actualizadas.', 'success');
-      renderApp();
-    }
-
-    function toggleProductPoloFlag(productId, checked) {
-      state.products = state.products.map((p) => {
-        if (p.id !== productId) return p;
-        const fp = p.fabricPrices || buildDefaultFabricConfig();
-        return { ...p, isPolo: Boolean(checked), fabricPrices: fp };
-      });
-      saveStorage('ads_products_v5', state.products);
-      renderApp();
-    }
-
-    function toggleProductFabric(productId, fabricId, checked) {
-      state.products = state.products.map((p) => {
-        if (p.id !== productId) return p;
-        const fp = { ...(p.fabricPrices || buildDefaultFabricConfig()) };
-        const current = fp[fabricId] || {
-          enabled: false,
-          unit: p.priceUnit || 25,
-          bulk: p.priceBulk || 18,
-          tiers: buildDefaultWholesaleTiers(p.priceUnit || 25, p.priceBulk || 18)
-        };
-        fp[fabricId] = { ...current, enabled: Boolean(checked) };
-        return { ...p, isPolo: true, fabricPrices: fp };
-      });
-      saveStorage('ads_products_v5', state.products);
-      renderApp();
-    }
-
-    function updateProductFabricPrice(productId, fabricId, field, rawVal) {
-      const numVal = Math.max(0, parseFloat(rawVal) || 0);
-      state.products = state.products.map((p) => {
-        if (p.id !== productId) return p;
-        const fp = { ...(p.fabricPrices || buildDefaultFabricConfig()) };
-        const current = fp[fabricId] || {
-          enabled: true,
-          unit: 25,
-          bulk: 18,
-          tiers: buildDefaultWholesaleTiers(25, 18)
-        };
-        const nextFab = { ...current, [field]: numVal };
-        if (field === 'bulk') {
-          const nextTiers = { ...(current.tiers || buildDefaultWholesaleTiers(current.unit, numVal)), 12: numVal };
-          nextFab.tiers = nextTiers;
-        }
-        fp[fabricId] = nextFab;
-        return { ...p, fabricPrices: fp };
-      });
-    }
-
-    function updateProductTierPrice(productId, tierQty, rawVal) {
-      const numVal = Math.max(0, parseFloat(rawVal) || 0);
-      state.products = state.products.map((p) => {
-        if (p.id !== productId) return p;
-        const baseTiers = p.wholesaleTiers || buildDefaultWholesaleTiers(p.priceUnit, p.priceBulk);
-        const nextTiers = { ...baseTiers, [tierQty]: numVal };
-        const updated = { ...p, wholesaleTiers: nextTiers };
-        if (Number(tierQty) === 12) {
-          updated.priceBulk = numVal;
-        }
-        return updated;
-      });
-    }
-
-    function updateProductPriceField(productId, field, rawVal) {
-      const numVal = Math.max(0, parseFloat(rawVal) || 0);
-      state.products = state.products.map((p) => {
-        if (p.id !== productId) return p;
-        const updated = { ...p, [field]: numVal };
-        if (field === 'priceUnit' || field === 'priceBulk') {
-          updated.wholesaleTiers = buildDefaultWholesaleTiers(
-            field === 'priceUnit' ? numVal : updated.priceUnit,
-            field === 'priceBulk' ? numVal : updated.priceBulk
-          );
-        }
-        return updated;
-      });
-    }
-
-    function saveAllProductPrices() {
-      saveStorage('ads_products_v5', state.products);
-      showToast('Precios, telas y escalas por mayor guardados.', 'success');
-      renderApp();
-    }
-
-    function deleteExistingProduct(productId) {
-      const prod = (state.products || []).find((p) => p.id === productId);
-      const label = prod ? prod.name : 'este producto';
-      if (!window.confirm(`¿Deseas eliminar "${label}" de la tienda?`)) return;
-      state.products = (state.products || []).filter((p) => p.id !== productId);
-      saveStorage('ads_products_v5', state.products);
-      showToast(`Producto "${label}" eliminado.`, 'info');
-      renderApp();
-    }
-
-    function addStoreCategory(e) {
-      e.preventDefault();
-      const catName = (state.newCategoryName || '').trim();
-      if (!catName) {
-        return showToast('Escribe el nombre de la categoría.', 'error');
-      }
-      if (!state.categoryTree[catName]) {
-        state.categoryTree = {
-          ...state.categoryTree,
-          [catName]: []
-        };
-        saveStorage('ads_cat_tree_v4', state.categoryTree);
-      }
-      state.newCategoryName = '';
-      state.newSubcategoryCategory = catName;
-      state.newProductForm.category = catName;
-      state.newProductForm.subcategory = '';
-      showToast(`Categoría "${catName}" agregada.`, 'success');
-      renderApp();
-    }
-
-    function addStoreSubcategory(e) {
-      e.preventDefault();
-      const catName = (state.newSubcategoryCategory || '').trim() || Object.keys(state.categoryTree)[0] || '';
-      const subName = (state.newSubcategoryName || '').trim();
-      if (!catName) {
-        return showToast('Primero crea o selecciona una categoría.', 'error');
-      }
-      if (!subName) {
-        return showToast('Escribe el nombre de la subcategoría.', 'error');
-      }
-      const existingSubs = state.categoryTree[catName] || [];
-      if (!existingSubs.includes(subName)) {
-        state.categoryTree = {
-          ...state.categoryTree,
-          [catName]: [...existingSubs, subName]
-        };
-        saveStorage('ads_cat_tree_v4', state.categoryTree);
-      }
-      state.newSubcategoryName = '';
-      state.newProductForm.category = catName;
-      state.newProductForm.subcategory = subName;
-      showToast(`Subcategoría "${subName}" agregada a ${catName}.`, 'success');
-      renderApp();
-    }
-
-    function handleNewProductImageFile(file) {
-      if (!file) return;
-      resizeImageProportionally(file, STATUS_IMAGE_SPECS.width, STATUS_IMAGE_SPECS.height, (resizedUrl) => {
-        state.newProductForm.image = resizedUrl;
-        showToast('Imagen del producto cargada.', 'success');
-        renderApp();
-      });
-    }
-
-    function createStoreProduct(e) {
-      e.preventDefault();
-      const form = state.newProductForm;
-      const name = (form.name || '').trim();
-      const categories = Object.keys(state.categoryTree || {});
-      const category = (form.category || '').trim() || categories[0] || 'General';
-      const subsForCat = state.categoryTree[category] || [];
-      const subcategory = (form.subcategory || '').trim() || subsForCat[0] || '';
-      const priceUnit = Math.max(0, parseFloat(form.priceUnit) || 0);
-      const priceBulk = Math.max(0, parseFloat(form.priceBulk) || priceUnit);
-      const bulkMin = Math.max(1, parseInt(form.bulkMin, 10) || 3);
-      const badge = (form.badge || '').trim() || 'Personalizado';
-      const imageUrl = (form.image || '').trim() || FALLBACK_IMG;
-      const description =
-        (form.description || '').trim() ||
-        `${name} disponible en ${category}${subcategory ? ` (${subcategory})` : ''}.`;
-
-      if (!name) {
-        return showToast('Ingresa el nombre del producto.', 'error');
-      }
-
-      if (!state.categoryTree[category]) {
-        state.categoryTree = {
-          ...state.categoryTree,
-          [category]: subcategory ? [subcategory] : []
-        };
-        saveStorage('ads_cat_tree_v4', state.categoryTree);
-      } else if (subcategory && !(state.categoryTree[category] || []).includes(subcategory)) {
-        state.categoryTree = {
-          ...state.categoryTree,
-          [category]: [...state.categoryTree[category], subcategory]
-        };
-        saveStorage('ads_cat_tree_v4', state.categoryTree);
-      }
-
-      const id = `prod-${Date.now()}`;
-      const newProd = {
-        id,
-        name,
-        category,
-        subcategory,
-        priceUnit,
-        priceBulk,
-        bulkMin,
-        wholesaleTiers: buildDefaultWholesaleTiers(priceUnit, priceBulk),
-        description,
-        image: imageUrl,
-        images: [imageUrl],
-        badge,
-        isPolo: category.toLowerCase().includes('ropa') || name.toLowerCase().includes('polo'),
-        fabricPrices: buildDefaultFabricConfig()
-      };
-
-      state.products = [newProd, ...state.products];
-      saveStorage('ads_products_v5', state.products);
-      state.newProductForm = {
-        name: '',
-        category,
-        subcategory,
-        priceUnit: 20,
-        priceBulk: 15,
-        bulkMin: 3,
-        badge: 'Nuevo',
-        image: '',
-        description: ''
-      };
-      showToast(`Producto "${name}" agregado a ${category}${subcategory ? ` / ${subcategory}` : ''}.`, 'success');
-      renderApp();
-    }
-
-    function handleStatusImageUpload(orderId, statusKey, file) {
-      if (!file) return;
-      resizeImageProportionally(file, STATUS_IMAGE_SPECS.width, STATUS_IMAGE_SPECS.height, (resizedUrl) => {
-        state.orders = state.orders.map((o) => {
-          if (o.id === orderId) {
-            const statusImages = { ...(o.statusImages || {}) };
-            statusImages[statusKey] = resizedUrl;
-            if (state.foundOrder && typeof state.foundOrder === 'object' && state.foundOrder.id === orderId) {
-              state.foundOrder = { ...o, statusImages };
-            }
-            return { ...o, statusImages };
-          }
-          return o;
-        });
-        saveStorage('ads_orders_v6', state.orders);
-        showToast(`Foto de avance (${statusKey}) adjuntada al pedido ${orderId}.`, 'success');
-        renderApp();
-      });
-    }
-
-    function handleStatusDescriptionChange(orderId, statusKey, descText) {
-      state.orders = state.orders.map((o) => {
-        if (o.id === orderId) {
-          const statusDescriptions = { ...(o.statusDescriptions || {}) };
-          statusDescriptions[statusKey] = descText;
-          if (state.foundOrder && typeof state.foundOrder === 'object' && state.foundOrder.id === orderId) {
-            state.foundOrder = { ...o, statusDescriptions };
-          }
-          return { ...o, statusDescriptions };
-        }
-        return o;
-      });
-      saveStorage('ads_orders_v6', state.orders);
-    }
-
-    function selectTrackedStage(stageName) {
-      state.trackedSelectedStage = stageName;
-      renderApp();
-    }
-
-    function renderTrackView() {
-      let resultHtml = '';
-      if (state.foundOrder === 'NOT_FOUND') {
-        resultHtml = `
-          <div class="bg-red-50 border border-red-200 text-red-700 p-4 text-xs sm:text-sm font-medium rounded">
-            No se encontró ningún pedido con el código ingresado. Verifica tu código (Ej: ADS-1001) e inténtalo de nuevo.
-          </div>
-        `;
-      } else if (state.foundOrder && typeof state.foundOrder === 'object') {
-        const ord = state.foundOrder;
-        const currentIdx = Math.max(0, ORDER_STATUSES.indexOf(ord.status));
-        const statusImgs = ord.statusImages || {};
-        const statusDescs = ord.statusDescriptions || {};
-
-        const isStageAvailable = (stName) => {
-          const stIdx = ORDER_STATUSES.indexOf(stName);
-          const reached = stIdx !== -1 && stIdx <= currentIdx;
-          const hasImg = Boolean(statusImgs[stName]);
-          const hasDesc = Boolean(statusDescs[stName] && statusDescs[stName].trim());
-          return reached || hasImg || hasDesc;
-        };
-
-        const availableStages = ORDER_STATUSES.filter((st) => isStageAvailable(st));
-        const selectedStage =
-          state.trackedSelectedStage && isStageAvailable(state.trackedSelectedStage)
-            ? state.trackedSelectedStage
-            : availableStages[availableStages.length - 1] || ord.status || ORDER_STATUSES[0];
-
-        const selectedStageImg = statusImgs[selectedStage] || '';
-        const selectedStageDesc = (statusDescs[selectedStage] && statusDescs[selectedStage].trim()) || '';
-        const hasSelectedContent = Boolean(selectedStageImg || selectedStageDesc);
-
-        resultHtml = `
-          <div class="bg-[#f4f6f8] border border-neutral-200 p-5 space-y-5 rounded-lg shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-neutral-200">
-              <div>
-                <span class="text-xs font-black text-[#00a8e8] uppercase block">Código Único: ${escapeHtml(ord.id)}</span>
-                <h3 class="text-base sm:text-lg font-bold text-[#0d1b2a]">${escapeHtml(ord.productName)}</h3>
-                <p class="text-xs text-neutral-600">
-                  Cliente: ${escapeHtml(ord.customerName)} · ${ord.fabric ? `Tela: ${escapeHtml(ord.fabric)} · ` : ''}Cantidad: ${ord.qty} · Unitario: S/ ${Number(ord.unitPrice || 0).toFixed(2)} · Total: S/ ${Number(ord.totalPrice).toFixed(2)}
-                </p>
-              </div>
-              <span class="px-3 py-1 bg-[#0d1b2a] text-white text-xs font-bold uppercase rounded">${escapeHtml(ord.status)}</span>
-            </div>
-
-            <div class="space-y-2">
-              <span class="text-[11px] font-bold uppercase text-[#582388] block">
-                Haz clic en una etapa disponible para ver su avance y foto:
-              </span>
-              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-                ${ORDER_STATUSES.map((st, idx) => {
-                  const available = isStageAvailable(st);
-                  if (!available) {
-                    return `
-                      <div
-                        aria-disabled="true"
-                        class="p-2.5 border border-dashed border-neutral-200 bg-neutral-100/70 text-neutral-400 text-center text-xs font-semibold select-none cursor-not-allowed rounded"
-                      >
-                        ${escapeHtml(st)}
-                      </div>
-                    `;
-                  }
-                  const done = idx <= currentIdx;
-                  const isPicked = selectedStage === st;
-                  const active = ord.status === st;
-                  return `
-                    <button
-                      type="button"
-                      onclick="selectTrackedStage('${escapeHtml(st)}')"
-                      class="p-2.5 border text-center text-xs font-bold transition cursor-pointer rounded ${
-                        isPicked
-                          ? 'bg-[#582388] text-white border-[#582388] ring-2 ring-purple-300'
-                          : active
-                          ? 'bg-purple-100 border-[#582388] text-[#582388]'
-                          : done
-                          ? 'bg-emerald-50 border-emerald-400 text-emerald-900 hover:bg-emerald-100'
-                          : 'bg-white border-neutral-200 text-neutral-600 hover:border-[#6b2ea3]'
-                      }"
-                    >
-                      ${escapeHtml(st)}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-
-            ${
-              hasSelectedContent
-                ? `<div class="bg-white border border-purple-200 p-4 space-y-3 rounded">
-                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-100 pb-2">
-                       <h4 class="text-xs sm:text-sm font-black uppercase text-[#582388]">
-                         Detalle de Etapa: ${escapeHtml(selectedStage)}
-                       </h4>
-                     </div>
-                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                       ${
-                         selectedStageImg
-                           ? `<div class="sm:col-span-4">
-                                <div class="aspect-square bg-[#f4f6f8] border border-neutral-200 rounded overflow-hidden flex items-center justify-center">
-                                  <img src="${escapeHtml(selectedStageImg)}" alt="${escapeHtml(selectedStage)}" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition" onclick="window.open('${escapeHtml(selectedStageImg)}', '_blank')" />
-                                </div>
-                              </div>`
-                           : ''
-                       }
-                       ${
-                         selectedStageDesc
-                           ? `<div class="${selectedStageImg ? 'sm:col-span-8' : 'sm:col-span-12'} space-y-2">
-                                <span class="text-[11px] font-bold uppercase text-[#0d1b2a] block">Descripción de esta etapa:</span>
-                                <p class="text-xs sm:text-sm text-neutral-700 leading-relaxed bg-[#f4f6f8] border border-neutral-200 p-3 rounded">
-                                  ${escapeHtml(selectedStageDesc)}
-                                </p>
-                              </div>`
-                           : ''
-                       }
-                     </div>
-                   </div>`
-                : ''
-            }
-          </div>
-        `;
-      }
-
-      return `
-        <div class="max-w-3xl mx-auto py-4">
-          <div class="bg-white border border-neutral-200 p-6 sm:p-8 shadow-sm space-y-6 rounded-lg">
-            <div class="border-b border-neutral-200 pb-4">
-              <span class="text-[11px] font-bold uppercase tracking-widest text-[#00a8e8]">Seguimiento en Línea</span>
-              <h2 class="text-xl sm:text-2xl font-black text-[#0d1b2a] uppercase mt-1">Rastrear Pedido</h2>
-              <p class="text-xs sm:text-sm text-neutral-600 mt-1">Ingresa el código único de tu pedido para ver su progreso e imágenes de avance en tiempo real.</p>
-            </div>
-            <form onsubmit="submitTrackSearch(event)" class="flex flex-col sm:flex-row gap-2.5">
-              <input
-                type="text"
-                value="${escapeHtml(state.trackCode)}"
-                oninput="state.trackCode = this.value;"
-                placeholder="Ej: ADS-1001"
-                class="flex-grow bg-[#f4f6f8] border border-neutral-300 focus:border-[#00a8e8] px-4 py-3 text-sm text-[#0d1b2a] font-bold uppercase tracking-wider focus:outline-none rounded"
-              />
-              <button type="submit" class="bg-[#00a8e8] hover:bg-[#0090c7] text-white font-bold uppercase tracking-wider px-6 py-3 text-xs sm:text-sm transition rounded">
-                Buscar Código
-              </button>
-            </form>
-            ${resultHtml}
-          </div>
-        </div>
-      `;
-    }
-
-    function submitTrackSearch(e) {
-      e.preventDefault();
-      const clean = state.trackCode.trim().toUpperCase();
-      const found = state.orders.find((o) => String(o.id).toUpperCase() === clean);
-      state.foundOrder = found || 'NOT_FOUND';
-      state.trackedSelectedStage = found ? found.status || ORDER_STATUSES[0] : null;
-      renderApp();
-    }
-
-    function renderAdminView() {
-      if (!state.isAdmin) {
-        return `
-          <div class="max-w-md mx-auto py-8">
-            <form onsubmit="submitAdminLogin(event)" class="bg-white border border-neutral-200 p-6 sm:p-8 shadow-sm space-y-4 rounded-lg">
-              <div class="text-center border-b border-neutral-200 pb-4">
-                <span class="text-[11px] font-bold uppercase tracking-widest text-[#00a8e8]">Gestión Interna</span>
-                <h2 class="text-xl sm:text-2xl font-black text-[#0d1b2a] uppercase mt-1">Acceso al Dashboard</h2>
-                <p class="text-xs text-neutral-600 mt-1">Ingresa usuario y contraseña para administrar la tienda.</p>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-[#0d1b2a] uppercase mb-1">Usuario</label>
-                <input
-                  id="admin-user-input"
-                  type="text"
-                  placeholder="admin"
-                  class="w-full bg-[#f4f6f8] border border-neutral-300 focus:border-[#00a8e8] p-2.5 text-sm font-bold text-[#0d1b2a] focus:outline-none rounded"
-                />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-[#0d1b2a] uppercase mb-1">Contraseña</label>
-                <input
-                  id="admin-pass-input"
-                  type="password"
-                  placeholder="••••"
-                  class="w-full bg-[#f4f6f8] border border-neutral-300 focus:border-[#00a8e8] p-2.5 text-sm font-bold text-[#0d1b2a] focus:outline-none rounded"
-                />
-              </div>
-              <button type="submit" class="w-full bg-[#0d1b2a] hover:bg-[#162b42] text-white font-bold uppercase tracking-wider py-3 text-xs sm:text-sm transition rounded">
-                Ingresar al Dashboard
-              </button>
-            </form>
-          </div>
-        `;
-      }
-
-      const sc = state.storeContact || INITIAL_STORE_CONTACT;
-      const ac = state.adminCreds || INITIAL_ADMIN_CREDS;
-      const logoSrc = state.brandLogo || DEFAULT_LOGO_SVG_DATA;
-      const favSrc = state.faviconImage || DEFAULT_LOGO_SVG_DATA;
-      const categories = Object.keys(state.categoryTree || {});
-      const activeSubCatParent =
-        state.newSubcategoryCategory && state.categoryTree[state.newSubcategoryCategory]
-          ? state.newSubcategoryCategory
-          : categories[0] || '';
-      const prodFormCat =
-        state.newProductForm.category && state.categoryTree[state.newProductForm.category]
-          ? state.newProductForm.category
-          : categories[0] || 'Ropa';
-      const prodFormSubs = state.categoryTree[prodFormCat] || [];
-
-      return `
-        <div class="space-y-8">
-          <div class="bg-[#f4f6f8] border border-neutral-200 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 rounded-lg">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-widest text-[#00a8e8]">Panel de Control</span>
-              <h2 class="text-xl sm:text-2xl font-black text-[#0d1b2a] uppercase">Administración de Tienda</h2>
-              <p class="text-xs sm:text-sm text-neutral-600">
-                Configura telas de polos, escalas por mayor, productos, imágenes por etapa de pedido y rastreo en línea.
-              </p>
-            </div>
-            <button
-              type="button"
-              onclick="state.isAdmin = false; renderApp();"
-              class="bg-[#0d1b2a] hover:bg-red-700 text-white px-4 py-2 text-xs font-bold uppercase tracking-wider transition rounded"
-            >
-              Cerrar Sesión
-            </button>
-          </div>
-
-          <div class="bg-white border border-neutral-200 p-5 sm:p-6 space-y-6 shadow-sm rounded-lg">
-            <div class="border-b border-neutral-200 pb-3">
-              <h3 class="text-lg font-black text-[#0d1b2a] uppercase">Configuración de Contacto, Envíos y Acceso Administrador</h3>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <form onsubmit="saveStoreContactSettings(event)" class="bg-[#f4f6f8] border border-neutral-200 p-4 space-y-3 rounded">
-                <span class="text-xs font-black text-[#582388] uppercase block border-b border-neutral-300 pb-1.5">Datos de la Barra y Pie de Página</span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-[11px] font-bold text-[#0d1b2a] mb-1">Celular / WhatsApp</label>
-                    <input type="text" value="${escapeHtml(sc.phone)}" oninput="state.storeContact.phone = this.value" class="w-full bg-white border border-neutral-300 px-3 py-2 text-xs text-[#0d1b2a] rounded" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold text-[#0d1b2a] mb-1">Email de Contacto</label>
-                    <input type="email" value="${escapeHtml(sc.email)}" oninput="state.storeContact.email = this.value" class="w-full bg-white border border-neutral-300 px-3 py-2 text-xs text-[#0d1b2a] rounded" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-[#0d1b2a] mb-1">Opciones de Envíos</label>
-                  <input type="text" value="${escapeHtml(sc.shippingMethods)}" oninput="state.storeContact.shippingMethods = this.value" class="w-full bg-white border border-neutral-300 px-3 py-2 text-xs text-[#0d1b2a] rounded" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-[#0d1b2a] mb-1">Métodos de Pago</label>
-                  <input type="text" value="${escapeHtml(sc.paymentMethods)}" oninput="state.storeContact.paymentMethods = this.value" class="w-full bg-white border border-neutral-300 px-3 py-2 text-xs text-[#0d1b2a] rounded" />
-                </div>
-                <button type="submit" class="bg-[#6b2ea3] hover:bg-[#582388] text-white font-bold uppercase px-4 py-2 text-xs rounded">
-                  Guardar Contacto
-                </button>
-              </form>
-
-              <form onsubmit="saveAdminCredsSettings(event)" class="bg-[#f4f6f8] border border-neutral-200 p-4 space-y-3 rounded">
-                <span class="text-xs font-black text-[#582388] uppercase block border-b border-neutral-300 pb-1.5">Usuario y Contraseña de Administrador</span>
-                <div>
-                  <label class="block text-[11px] font-bold text-[#0d1b2a] mb-1">Usuario Administrador</label>
-                  <input type="text" value="${escapeHtml(ac.user)}" oninput="state.adminCreds.user = this.value" class="w-full bg-white border border-neutral-300 px-3 py-2 text-xs text-[#0d1b2a] rounded" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-[#0d1b2a] mb-1">Nueva Contraseña</label>
-                  <input type="password" value="${escapeHtml(ac.pass)}" oninput="state.adminCreds.pass = this.value" class="w-full bg-white border border-neutral-300 px-3 py-2 text-xs text-[#0d1b2a] rounded" />
-                </div>
-                <button type="submit" class="bg-[#0d1b2a] hover:bg-[#162b42] text-white font-bold uppercase px-4 py-2 text-xs rounded">
-                  Guardar Credenciales
-                </button>
-              </form>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-              <div class="bg-[#f4f6f8] border border-neutral-200 p-4 space-y-3 rounded">
-                <div class="flex items-center justify-between border-b border-neutral-300 pb-1.5">
-                  <span class="text-xs font-black text-[#582388] uppercase">Logotipo de la Tienda</span>
-                  <span class="text-[10px] text-neutral-500">${LOGO_SIZE_SPECS.label}</span>
-                </div>
-                <div class="h-20 bg-[#582388] border border-neutral-300 px-4 flex items-center justify-center overflow-hidden rounded">
-                  <img src="${escapeHtml(logoSrc)}" alt="Vista previa logotipo" onerror="this.src='${DEFAULT_LOGO_SVG_DATA}'" class="max-h-14 w-auto object-contain" />
-                </div>
-                <div class="flex flex-wrap gap-2">
-                  <label class="bg-[#6b2ea3] hover:bg-[#582388] text-white font-bold uppercase px-3 py-2 text-[11px] cursor-pointer rounded">
-                    Subir Logotipo
-                    <input type="file" accept="image/jpeg,image/png,image/webp,image/*" onchange="handleBrandLogoFile(this.files && this.files[0])" class="hidden" />
-                  </label>
-                  <button type="button" onclick="resetBrandLogo()" class="bg-neutral-200 hover:bg-neutral-300 text-[#0d1b2a] font-bold uppercase px-3 py-2 text-[11px] rounded">
-                    Restaurar Logo
-                  </button>
-                </div>
-              </div>
-
-              <div class="bg-[#f4f6f8] border border-neutral-200 p-4 space-y-3 rounded">
-                <div class="flex items-center justify-between border-b border-neutral-300 pb-1.5">
-                  <span class="text-xs font-black text-[#582388] uppercase">Favicon del Navegador</span>
-                  <span class="text-[10px] text-neutral-500">${FAVICON_SIZE_SPECS.label}</span>
-                </div>
-                <div class="h-20 bg-white border border-neutral-300 px-4 flex items-center justify-center overflow-hidden rounded">
-                  <img src="${escapeHtml(favSrc)}" alt="Vista previa favicon" onerror="this.src='${DEFAULT_LOGO_SVG_DATA}'" class="w-12 h-12 object-contain" />
-                </div>
-                <div class="flex flex-wrap gap-2">
-                  <label class="bg-[#6b2ea3] hover:bg-[#582388] text-white font-bold uppercase px-3 py-2 text-[11px] cursor-pointer rounded">
-                    Subir Favicon
-                    <input type="file" accept="image/jpeg,image/png,image/webp,image/*" onchange="handleFaviconFile(this.files && this.files[0])" class="hidden" />
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white border border-neutral-200 p-5 sm:p-6 space-y-5 shadow-sm rounded-lg">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 pb-3">
-              <div>
-                <h3 class="text-lg font-black text-[#0d1b2a] uppercase">Precios, Telas de Polos, Escalas por Mayor y Eliminar Productos</h3>
-                <p class="text-xs text-neutral-600">
-                  Activa telas por separado en polos con Precio Unidad Base y Precio Por Mayor, configura escalas de 3, 6, 12, 24, 50 y 100 unidades o elimina productos.
-                </p>
-              </div>
-              <button type="button" onclick="saveAllProductPrices()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold uppercase px-4 py-2 text-xs rounded">
-                Guardar Cambios de Precios
-              </button>
-            </div>
-
-            <div class="space-y-5">
-              ${(state.products || [])
-                .map((p) => {
-                  const poloFlag = isPoloProduct(p);
-                  const fp = p.fabricPrices || buildDefaultFabricConfig();
-                  const tiers = p.wholesaleTiers || buildDefaultWholesaleTiers(p.priceUnit, p.priceBulk);
-                  return `
-                    <div class="bg-[#f4f6f8] border border-neutral-300 p-4 space-y-4 rounded">
-                      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-300 pb-2.5">
-                        <div class="flex items-center gap-3">
-                          <img src="${escapeHtml(normalizeImagesList(p)[0])}" alt="${escapeHtml(p.name)}" onerror="this.src='${FALLBACK_IMG}'" class="w-12 h-12 object-cover border border-neutral-300 bg-white rounded" />
-                          <div>
-                            <h4 class="text-sm font-black text-[#0d1b2a]">${escapeHtml(p.name)}</h4>
-                            <span class="text-[11px] text-neutral-600">${escapeHtml(p.category || '')}${p.subcategory ? ` · ${escapeHtml(p.subcategory)}` : ''}</span>
-                          </div>
-                        </div>
-
-                        <div class="flex items-center gap-3">
-                          <label class="inline-flex items-center gap-1.5 text-xs font-bold text-[#582388] bg-white border border-purple-300 px-2.5 py-1 cursor-pointer rounded">
-                            <input
-                              type="checkbox"
-                              ${poloFlag ? 'checked' : ''}
-                              onchange="toggleProductPoloFlag('${escapeHtml(p.id)}', this.checked)"
-                            />
-                            <span>Es un producto de Polo</span>
-                          </label>
-                          <button
-                            type="button"
-                            onclick="deleteExistingProduct('${escapeHtml(p.id)}')"
-                            class="bg-red-600 hover:bg-red-700 text-white font-bold uppercase px-3 py-1.5 text-[11px] rounded"
-                          >
-                            Eliminar Producto
-                          </button>
-                        </div>
-                      </div>
-
-                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div class="bg-white border border-neutral-200 p-2.5 rounded">
-                          <label class="block text-[10px] font-bold uppercase text-neutral-600 mb-1">Precio Unidad Base (S/)</label>
-                          <input
-                            type="number"
-                            step="0.10"
-                            min="0"
-                            value="${Number(p.priceUnit || 0)}"
-                            onchange="updateProductPriceField('${escapeHtml(p.id)}', 'priceUnit', this.value)"
-                            class="w-full bg-[#f4f6f8] border border-neutral-300 px-2.5 py-1.5 text-xs font-bold text-[#0d1b2a] rounded"
-                          />
-                        </div>
-                        <div class="bg-white border border-neutral-200 p-2.5 rounded">
-                          <label class="block text-[10px] font-bold uppercase text-[#582388] mb-1">Precio Por Mayor Referencia (S/)</label>
-                          <input
-                            type="number"
-                            step="0.10"
-                            min="0"
-                            value="${Number(p.priceBulk || 0)}"
-                            onchange="updateProductPriceField('${escapeHtml(p.id)}', 'priceBulk', this.value)"
-                            class="w-full bg-[#f4f6f8] border border-neutral-300 px-2.5 py-1.5 text-xs font-bold text-emerald-700 rounded"
-                          />
-                        </div>
-                        <div class="bg-white border border-neutral-200 p-2.5 rounded">
-                          <label class="block text-[10px] font-bold uppercase text-neutral-600 mb-1">Mínimo Mayor (Unidades)</label>
-                          <input
-                            type="number"
-                            min="1"
-                            value="${Number(p.bulkMin || 3)}"
-                            onchange="updateProductPriceField('${escapeHtml(p.id)}', 'bulkMin', this.value)"
-                            class="w-full bg-[#f4f6f8] border border-neutral-300 px-2.5 py-1.5 text-xs font-bold text-[#0d1b2a] rounded"
-                          />
-                        </div>
-                      </div>
-
-                      ${
-                        poloFlag
-                          ? `<div class="bg-white border border-purple-200 p-3 space-y-3 rounded">
-                               <span class="text-[11px] font-black uppercase text-[#582388] block">
-                                 Opciones por Tela de Polo (Activa cada tela por separado)
-                               </span>
-                               <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                 ${FABRIC_TYPES.map((ft) => {
-                                   const cfg = fp[ft.id] || { enabled: false, unit: p.priceUnit || 25, bulk: p.priceBulk || 18 };
-                                   return `
-                                     <div class="border border-neutral-200 bg-[#f4f6f8] p-3 space-y-2.5 rounded">
-                                       <label class="flex items-center gap-2 text-xs font-bold text-[#0d1b2a] cursor-pointer">
-                                         <input
-                                           type="checkbox"
-                                           ${cfg.enabled ? 'checked' : ''}
-                                           onchange="toggleProductFabric('${escapeHtml(p.id)}', '${ft.id}', this.checked)"
-                                         />
-                                         <span>Activa telas: ${escapeHtml(ft.label)}</span>
-                                       </label>
-                                       ${
-                                         cfg.enabled
-                                           ? `<div class="grid grid-cols-2 gap-2 pt-1">
-                                                <div>
-                                                  <label class="block text-[10px] font-bold text-neutral-600 mb-0.5">Precio Unidad Base (S/)</label>
-                                                  <input
-                                                    type="number"
-                                                    step="0.10"
-                                                    min="0"
-                                                    value="${Number(cfg.unit || 0)}"
-                                                    onchange="updateProductFabricPrice('${escapeHtml(p.id)}', '${ft.id}', 'unit', this.value)"
-                                                    class="w-full bg-white border border-neutral-300 px-2 py-1 text-xs font-bold text-[#0d1b2a] rounded"
-                                                  />
-                                                </div>
-                                                <div>
-                                                  <label class="block text-[10px] font-bold text-emerald-700 mb-0.5">Precio Por Mayor (S/)</label>
-                                                  <input
-                                                    type="number"
-                                                    step="0.10"
-                                                    min="0"
-                                                    value="${Number(cfg.bulk || 0)}"
-                                                    onchange="updateProductFabricPrice('${escapeHtml(p.id)}', '${ft.id}', 'bulk', this.value)"
-                                                    class="w-full bg-white border border-neutral-300 px-2 py-1 text-xs font-bold text-emerald-700 rounded"
-                                                  />
-                                                </div>
-                                              </div>`
-                                           : `<p class="text-[11px] text-neutral-400 italic">Activa la casilla para configurar Precio Unidad Base (S/) y Precio Por Mayor (S/).</p>`
-                                       }
-                                     </div>
-                                   `;
-                                 }).join('')}
-                               </div>
-                             </div>`
-                          : ''
-                      }
-
-                      <div class="bg-white border border-neutral-200 p-3 space-y-2 rounded">
-                        <span class="text-[11px] font-black uppercase text-[#0d1b2a] block">
-                          Escalas de Precio Por Mayor (3, 6, 12, 24, 50 y 100 unidades)
-                        </span>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-                          ${WHOLESALE_TIERS.map(
-                            (tQty) => `
-                              <div class="bg-[#f4f6f8] border border-neutral-200 p-2 rounded">
-                                <label class="block text-[10px] font-bold text-[#582388] mb-1">Desde ${tQty} und. (S/)</label>
-                                <input
-                                  type="number"
-                                  step="0.10"
-                                  min="0"
-                                  value="${Number(tiers[tQty] ?? p.priceBulk ?? p.priceUnit ?? 0)}"
-                                  onchange="updateProductTierPrice('${escapeHtml(p.id)}', ${tQty}, this.value)"
-                                  class="w-full bg-white border border-neutral-300 px-2 py-1 text-xs font-bold text-emerald-700 rounded"
-                                />
-                              </div>
-                            `
-                          ).join('')}
-                        </div>
-                      </div>
-                    </div>
-                  `;
-                })
-                .join('')}
-            </div>
-          </div>
-
-          <div class="bg-white border border-neutral-200 p-5 sm:p-6 space-y-5 shadow-sm rounded-lg">
-            <div class="border-b border-neutral-200 pb-3">
-              <h3 class="text-lg font-black text-[#0d1b2a] uppercase">Pedidos y Códigos Únicos de Rastreo</h3>
-              <p class="text-xs text-neutral-600">
-                Cambia el estado del pedido y sube imagen y descripción en cada etapa (${ORDER_STATUSES.join(', ')}). Medida sugerida: <strong>${STATUS_IMAGE_SPECS.label}</strong>.
-              </p>
-            </div>
-
-            <form onsubmit="submitAdminOrder(event)" class="bg-[#f4f6f8] border border-neutral-200 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end rounded">
-              <div>
-                <label class="block text-[11px] font-bold text-[#0d1b2a] mb-1">Cliente</label>
-                <input id="adm-ord-name" type="text" placeholder="Nombre" class="w-full bg-white border border-neutral-300 px-3 py-2 text-xs text-[#0d1b2a] rounded" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-[#0d1b2a] mb-1">Teléfono</label>
-                <input id="adm-ord-phone" type="tel" placeholder="987654321" class="w-full bg-white border border-neutral-300 px-3 py-2 text-xs text-[#0d1b2a] rounded" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-[#0d1b2a] mb-1">Producto</label>
-                <select id="adm-ord-prod" class="w-full bg-white border border-neutral-300 px-3 py-2 text-xs text-[#0d1b2a] rounded">
-                  ${state.products.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('')}
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-[#0d1b2a] mb-1">Cantidad</label>
-                <input id="adm-ord-qty" type="number" min="1" value="1" class="w-full bg-white border border-neutral-300 px-3 py-2 text-xs font-bold text-[#0d1b2a] rounded" />
-              </div>
-              <button type="submit" class="bg-[#00a8e8] hover:bg-[#0090c7] text-white font-bold uppercase px-4 py-2 text-xs rounded">Generar Código</button>
-            </form>
-
-            <div class="space-y-4">
-              ${state.orders
-                .map((o) => {
-                  const statusImgs = o.statusImages || {};
-                  const statusDescs = o.statusDescriptions || {};
-                  return `
-                    <div class="bg-[#f4f6f8] border border-neutral-200 p-4 space-y-3 rounded">
-                      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-300 pb-2.5">
-                        <div>
-                          <span class="font-black text-[#00a8e8] text-sm uppercase">Código: ${escapeHtml(o.id)}</span>
-                          <span class="text-xs font-bold text-[#0d1b2a] ml-2">• ${escapeHtml(o.customerName)} (${escapeHtml(o.phone)})</span>
-                          <p class="text-xs text-neutral-600">${escapeHtml(o.productName)}${o.fabric ? ` · ${escapeHtml(o.fabric)}` : ''} (x${o.qty}) · S/ ${Number(o.totalPrice).toFixed(2)}</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                          <label class="text-xs font-bold text-[#0d1b2a] uppercase">ESTADO:</label>
-                          <select onchange="updateOrderStatusById('${escapeHtml(o.id)}', this.value)" class="bg-white border border-neutral-300 px-3 py-1.5 text-xs font-bold text-[#0d1b2a] rounded">
-                            ${ORDER_STATUSES.map((st) => `<option value="${escapeHtml(st)}" ${o.status === st ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}
-                          </select>
-                        </div>
-                      </div>
-
-                      <div>
-                        <span class="text-[11px] font-bold text-[#582388] uppercase block mb-2">
-                          Imagen y Descripción por Etapa (Medida sugerida: ${STATUS_IMAGE_SPECS.label})
-                        </span>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                          ${ORDER_STATUSES.map((stKey) => {
-                            const imgUrl = statusImgs[stKey];
-                            const descVal = statusDescs[stKey] || '';
-                            return `
-                              <div class="bg-white border border-neutral-300 p-2.5 space-y-2 rounded">
-                                <div class="flex items-center justify-between">
-                                  <span class="text-[11px] font-black text-[#0d1b2a] uppercase">${escapeHtml(stKey)}</span>
-                                  <span class="text-[10px] text-neutral-500">800x800px</span>
-                                </div>
-                                <div class="h-28 bg-[#f4f6f8] border border-neutral-200 flex items-center justify-center overflow-hidden rounded">
-                                  ${
-                                    imgUrl
-                                      ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(stKey)}" class="w-full h-full object-cover" />`
-                                      : `<span class="text-[10px] text-neutral-400 italic">Sin imagen</span>`
-                                  }
-                                </div>
-                                <label class="block bg-[#0d1b2a] hover:bg-[#162b42] text-white text-[10px] font-bold uppercase py-1.5 text-center cursor-pointer rounded">
-                                  Agregar / Cambiar Imagen
-                                  <input type="file" accept="image/jpeg,image/png,image/webp,image/*" onchange="handleStatusImageUpload('${escapeHtml(o.id)}', '${escapeHtml(stKey)}', this.files && this.files[0])" class="hidden" />
-                                </label>
-                                <div>
-                                  <label class="block text-[10px] font-bold text-neutral-600 uppercase mb-0.5">Descripción (${escapeHtml(stKey)})</label>
-                                  <textarea
-                                    rows="2"
-                                    placeholder="Describe el avance en ${escapeHtml(stKey)}..."
-                                    onchange="handleStatusDescriptionChange('${escapeHtml(o.id)}', '${escapeHtml(stKey)}', this.value)"
-                                    class="w-full bg-[#f4f6f8] border border-neutral-300 px-2 py-1.5 text-xs text-[#0d1b2a] rounded"
-                                  >${escapeHtml(descVal)}</textarea>
-                                </div>
-                              </div>
-                            `;
-                          }).join('')}
-                        </div>
-                      </div>
-                    </div>
-                  `;
-                })
-                .join('')}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function submitAdminLogin(e) {
-      e.preventDefault();
-      const user = (document.getElementById('admin-user-input')?.value || '').trim();
-      const pass = (document.getElementById('admin-pass-input')?.value || '').trim();
-      const creds = state.adminCreds || INITIAL_ADMIN_CREDS;
-      if (user === creds.user && pass === creds.pass) {
-        state.isAdmin = true;
-        showToast('Acceso concedido al Dashboard.', 'success');
-        renderApp();
-      } else {
-        showToast('Usuario o contraseña incorrectos.', 'error');
-      }
-    }
-
-    function submitAdminOrder(e) {
-      e.preventDefault();
-      const customerName = (document.getElementById('adm-ord-name')?.value || '').trim();
-      const phone = (document.getElementById('adm-ord-phone')?.value || '').trim();
-      const prodId = document.getElementById('adm-ord-prod')?.value || '';
-      const qty = Math.max(1, parseInt(document.getElementById('adm-ord-qty')?.value || '1', 10) || 1);
-      const prod = state.products.find((p) => p.id === prodId) || state.products[0];
-
-      if (!customerName || !phone || !prod) {
-        return showToast('Completa cliente, teléfono y producto.', 'error');
-      }
-
-      const enabledFabrics = getEnabledFabricsForProduct(prod);
-      const defaultFabId = enabledFabrics[0] ? enabledFabrics[0].id : 'reactivo_20';
-      const defaultFabLabel = enabledFabrics[0] ? enabledFabrics[0].label : '';
-      const unitPrice = getUnitPriceForProduct(prod, qty, defaultFabId);
-      const totalPrice = +(unitPrice * qty).toFixed(2);
-      const code = generateUniqueOrderCode();
-
-      const order = {
-        id: code,
-        customerName,
-        phone,
-        productName: prod.name,
-        category: prod.category || '',
-        subcategory: prod.subcategory || '',
-        fabric: isPoloProduct(prod) ? defaultFabLabel : '',
-        qty,
-        unitPrice,
-        totalPrice,
-        customText: 'Pedido registrado desde Dashboard',
-        status: 'Recibido',
-        createdAt: new Date().toLocaleString()
-      };
-
-      state.orders = [order, ...state.orders];
-      saveStorage('ads_orders_v6', state.orders);
+      state.cart.push(newItem);
       updateHeaderOrderCount();
-      showToast(`Código ${code} generado para ${customerName}.`, 'success');
-      renderApp();
+      showToast(`"${prod.name}" agregado a tu lista.`, 'success');
     }
 
-    function updateOrderStatusById(orderId, nextStatus) {
-      state.orders = state.orders.map((o) => (o.id === orderId ? { ...o, status: nextStatus } : o));
-      saveStorage('ads_orders_v6', state.orders);
-      showToast(`Estado actualizado a ${nextStatus}.`, 'info');
-      renderApp();
+    function removeFromCart(cartId) {
+      state.cart = state.cart.filter(i => i.cartId !== cartId);
+      updateHeaderOrderCount();
+      renderCartModal();
     }
 
-    function openCategoryOrProductPreview(categoryName, fallbackProdId = '') {
-      const matchedProd =
-        (state.products || []).find((p) => p.category === categoryName) ||
-        (state.products || []).find((p) => p.id === fallbackProdId) ||
-        (state.products || [])[0] ||
-        INITIAL_PRODUCTS[0];
-      if (!matchedProd) return;
-      state.selectedCategory = categoryName || matchedProd.category || 'Todos';
-      state.selectedSubcategory = 'Todas';
-      state.previewProductId = matchedProd.id;
-      state.previewImageIdx = 0;
-      const enabledFabs = getEnabledFabricsForProduct(matchedProd);
-      state.previewFabricId = enabledFabs[0] ? enabledFabs[0].id : 'reactivo_20';
-      renderPreviewModal({
-        titleOverride: matchedProd.name,
-        extraImage: normalizeImagesList(matchedProd)[0] || FALLBACK_IMG
+    function openCartModal() {
+      renderCartModal();
+      document.getElementById('cart-modal')?.classList.remove('hidden');
+    }
+
+    function closeCartModal() {
+      document.getElementById('cart-modal')?.classList.add('hidden');
+    }
+
+    function renderCartModal() {
+      const card = document.getElementById('cart-modal-card');
+      if (!card) return;
+      const total = state.cart.reduce((s, i) => s + i.totalPrice, 0);
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between border-b pb-3">
+          <h3 class="font-black text-lg">Mi Carrito (${state.cart.length} productos)</h3>
+          <button onclick="closeCartModal()" class="bg-[#0d1b2a] text-white px-3 py-1 text-xs font-bold rounded">Cerrar</button>
+        </div>
+        ${state.cart.length === 0 ? '<p class="text-center py-6 text-xs text-neutral-500">Tu carrito está vacío.</p>' : `
+          <div class="space-y-3 max-h-64 overflow-y-auto pr-1">
+            ${state.cart.map(item => `
+              <div class="flex items-center justify-between border p-2 text-xs rounded bg-[#f4f6f8]">
+                <div>
+                  <h4 class="font-bold">${escapeHtml(item.name)}</h4>
+                  ${item.fabricLabel ? `<span class="block text-[10px] text-[#582388] font-bold">${item.fabricLabel}</span>` : ''}
+                  <span>${item.qty} und. x S/ ${item.unitPrice.toFixed(2)}</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-black text-emerald-700 block">S/ ${item.totalPrice.toFixed(2)}</span>
+                  <button onclick="removeFromCart('${item.cartId}')" class="text-red-600 font-bold text-[10px]">Eliminar</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="border-t pt-3 space-y-2">
+            <div class="flex justify-between font-black text-sm">
+              <span>TOTAL:</span>
+              <span class="text-emerald-700">S/ ${total.toFixed(2)}</span>
+            </div>
+            <input id="cart-name" type="text" placeholder="Tu Nombre Completo" class="w-full border p-2 text-xs rounded" />
+            <input id="cart-phone" type="tel" placeholder="Tu WhatsApp" class="w-full border p-2 text-xs rounded" />
+            <button onclick="checkoutCartWhatsApp()" class="w-full bg-[#00a8e8] text-white py-3 font-extrabold uppercase text-xs rounded">Finalizar Compra por WhatsApp</button>
+          </div>
+        `}
+      `;
+    }
+
+    function checkoutCartWhatsApp() {
+      const name = (document.getElementById('cart-name')?.value || '').trim();
+      const phone = (document.getElementById('cart-phone')?.value || '').trim();
+      if (!name || !phone) return showToast('Ingresa tu nombre y teléfono.', 'error');
+      
+      const code = 'ADS-' + Math.floor(1000 + Math.random() * 9000);
+      let msg = `🛍️ *NUEVO PEDIDO - ASHLEY DETAILS STORE*\n📌 Code: ${code}\n👤 Cliente: ${name}\n📞 Tel: ${phone}\n\n`;
+      state.cart.forEach((i, idx) => {
+        msg += `${idx + 1}. *${i.name}* ${i.fabricLabel ? `(${i.fabricLabel})` : ''} x${i.qty} = S/ ${i.totalPrice.toFixed(2)}\n`;
       });
-      document.getElementById('preview-modal')?.classList.remove('hidden');
+      const total = state.cart.reduce((s, i) => s + i.totalPrice, 0);
+      msg += `\n💰 *TOTAL:* S/ ${total.toFixed(2)}`;
+
+      state.cart = [];
+      updateHeaderOrderCount();
+      closeCartModal();
+      window.open(`https://wa.me/51987654321?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    function openFeaturedItemPreview(featuredId) {
-      const feat =
-        (state.featuredItems || []).find((f) => f.id === featuredId) ||
-        (state.featuredItems || [])[0] ||
-        INITIAL_FEATURED_ITEMS[0];
-      const matchedProd =
-        (state.products || []).find((p) => p.id === (feat && feat.productId)) ||
-        (state.products || [])[0] ||
-        INITIAL_PRODUCTS[0];
-      if (!matchedProd) return;
-      state.previewProductId = matchedProd.id;
-      state.previewImageIdx = 0;
-      const enabledFabs = getEnabledFabricsForProduct(matchedProd);
-      state.previewFabricId = enabledFabs[0] ? enabledFabs[0].id : 'reactivo_20';
-      renderPreviewModal({
-        titleOverride: (feat && feat.title) || matchedProd.name,
-        extraImage: (feat && feat.image) || normalizeImagesList(matchedProd)[0] || FALLBACK_IMG
-      });
-      document.getElementById('preview-modal')?.classList.remove('hidden');
-    }
-
-    function openArticleItemPreview(articleId) {
-      const art =
-        (state.articles || []).find((a) => a.id === articleId) ||
-        (state.articles || [])[0] ||
-        INITIAL_ARTICLES[0];
-      const matchedProd =
-        (state.products || []).find((p) => p.id === (art && art.productId)) ||
-        (state.products || [])[0] ||
-        INITIAL_PRODUCTS[0];
-      if (!matchedProd) return;
-      state.previewProductId = matchedProd.id;
-      state.previewImageIdx = 0;
-      const enabledFabs = getEnabledFabricsForProduct(matchedProd);
-      state.previewFabricId = enabledFabs[0] ? enabledFabs[0].id : 'reactivo_20';
-      const fullText = art
-        ? `${art.summary || ''}${art.content ? ` ${art.content}` : ''}`.trim()
-        : matchedProd.description;
-      renderPreviewModal({
-        titleOverride: (art && art.title) || matchedProd.name,
-        descriptionOverride: fullText || matchedProd.description,
-        extraImage: (art && art.image) || normalizeImagesList(matchedProd)[0] || FALLBACK_IMG
-      });
-      document.getElementById('preview-modal')?.classList.remove('hidden');
-    }
-
-    function openProductPreview(productId) {
-      const prod = (state.products || []).find((p) => p.id === productId);
-      state.previewProductId = productId;
-      state.previewImageIdx = 0;
-      const enabledFabs = prod ? getEnabledFabricsForProduct(prod) : [FABRIC_TYPES[0]];
-      state.previewFabricId = enabledFabs[0] ? enabledFabs[0].id : 'reactivo_20';
+    function openProductPreview(id) {
+      state.previewProductId = id;
+      const prod = state.products.find(p => p.id === id);
+      const enabled = getEnabledFabricsForProduct(prod);
+      state.previewFabricId = enabled[0].id;
       renderPreviewModal();
       document.getElementById('preview-modal')?.classList.remove('hidden');
     }
 
     function closeProductPreview() {
-      state.previewProductId = null;
       document.getElementById('preview-modal')?.classList.add('hidden');
     }
 
-    function renderPreviewModal(customMeta = null) {
+    function renderPreviewModal() {
       const card = document.getElementById('preview-modal-card');
-      const prod =
-        (state.products || []).find((p) => p.id === state.previewProductId) ||
-        (state.products || [])[0] ||
-        INITIAL_PRODUCTS[0];
+      const prod = state.products.find(p => p.id === state.previewProductId);
       if (!card || !prod) return;
 
-      const baseGallery = normalizeImagesList(prod);
-      const gallery =
-        customMeta && customMeta.extraImage && !baseGallery.includes(customMeta.extraImage)
-          ? [customMeta.extraImage, ...baseGallery].slice(0, MAX_PRODUCT_IMAGES)
-          : baseGallery;
-      const activeImg = gallery[state.previewImageIdx] || gallery[0] || FALLBACK_IMG;
-      const displayTitle = customMeta && customMeta.titleOverride ? customMeta.titleOverride : prod.name;
-      const displayDescription =
-        customMeta && customMeta.descriptionOverride ? customMeta.descriptionOverride : prod.description;
-
+      const enabled = getEnabledFabricsForProduct(prod);
+      const pricing = getPricingInfoForProduct(prod, 1, state.previewFabricId);
       const poloFlag = isPoloProduct(prod);
-      const enabledFabrics = getEnabledFabricsForProduct(prod);
-      const currentFabId = enabledFabrics.some((f) => f.id === state.previewFabricId)
-        ? state.previewFabricId
-        : enabledFabrics[0].id;
-      const pricing = getPricingInfoForProduct(prod, 1, currentFabId);
 
       card.innerHTML = `
-        <div class="flex items-start justify-between gap-4 border-b border-neutral-200 pb-4">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider font-extrabold text-[#00a8e8] block">
-              ${escapeHtml(prod.category)}${prod.subcategory ? ` - ${escapeHtml(prod.subcategory)}` : ''}
-            </span>
-            <h2 class="text-xl sm:text-2xl font-black text-[#0d1b2a] leading-tight mt-0.5">${escapeHtml(displayTitle)}</h2>
-          </div>
-          <button type="button" onclick="closeProductPreview()" class="bg-[#0d1b2a] hover:bg-[#162b42] text-white px-4 py-2 text-[11px] font-extrabold uppercase tracking-wider shrink-0 rounded">
-            CERRAR VENTANA
-          </button>
+        <div class="flex justify-between border-b pb-3">
+          <h2 class="font-black text-lg">${escapeHtml(prod.name)}</h2>
+          <button onclick="closeProductPreview()" class="bg-[#0d1b2a] text-white px-3 py-1 text-xs font-bold rounded">Cerrar</button>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-6 space-y-3">
-            <div class="aspect-square overflow-hidden bg-[#f4f6f8] border border-neutral-200 rounded">
-              <img src="${escapeHtml(activeImg)}" alt="${escapeHtml(displayTitle)}" onerror="this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover" />
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 space-y-4">
-            <p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">${escapeHtml(displayDescription)}</p>
-
-            ${
-              poloFlag
-                ? `<div class="space-y-1.5">
-                     <label class="block text-[11px] font-black uppercase text-[#582388]">Selecciona Tela del Polo</label>
-                     <select
-                       onchange="state.previewFabricId = this.value; renderPreviewModal();"
-                       class="w-full bg-[#f4f6f8] border border-neutral-300 px-3 py-2 text-xs font-bold text-[#0d1b2a] rounded"
-                     >
-                       ${enabledFabrics
-                         .map(
-                           (ft) =>
-                             `<option value="${ft.id}" ${ft.id === currentFabId ? 'selected' : ''}>${escapeHtml(ft.label)}</option>`
-                         )
-                         .join('')}
-                     </select>
-                   </div>`
-                : ''
-            }
-
-            <div class="bg-[#f4f6f8] border border-neutral-200 p-3.5 grid grid-cols-2 gap-3 text-center rounded">
-              <div class="border-r border-neutral-300 pr-2">
-                <span class="block text-[10px] uppercase font-bold text-neutral-500">PRECIO UNIDAD BASE</span>
-                <span class="text-base sm:text-lg font-black text-[#0d1b2a]">S/ ${pricing.unitBase.toFixed(2)}</span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <img src="${prod.image}" alt="${prod.name}" class="w-full h-56 object-cover border rounded" />
+          <div class="space-y-3">
+            <p class="text-xs text-neutral-600">${escapeHtml(prod.description)}</p>
+            ${poloFlag ? `
+              <div>
+                <label class="block text-xs font-bold text-[#582388] mb-1">Selecciona Tela</label>
+                <select onchange="state.previewFabricId=this.value; renderPreviewModal();" class="w-full border p-2 text-xs rounded">
+                  ${enabled.map(f => `<option value="${f.id}" ${f.id === state.previewFabricId ? 'selected' : ''}>${f.label}</option>`).join('')}
+                </select>
               </div>
-              <div class="pl-2">
-                <span class="block text-[10px] uppercase font-bold text-[#00a8e8]">PRECIO POR MAYOR</span>
-                <span class="text-base sm:text-lg font-black text-emerald-700">S/ ${pricing.bulkRef.toFixed(2)}</span>
-              </div>
+            ` : ''}
+            <div class="bg-[#f4f6f8] border p-3 grid grid-cols-2 text-center rounded">
+              <div><span class="block text-[10px] text-neutral-500 font-bold">UNIDAD</span><span class="font-black text-sm">S/ ${pricing.unitBase.toFixed(2)}</span></div>
+              <div><span class="block text-[10px] text-[#00a8e8] font-bold">AL POR MAYOR</span><span class="font-black text-sm text-emerald-700">S/ ${pricing.bulkRef.toFixed(2)}</span></div>
             </div>
-
-            <div class="bg-[#f4f6f8] border border-neutral-200 p-3 space-y-1.5 rounded">
-              <span class="block text-[10px] font-black uppercase text-[#582388]">Escalas Por Mayor (3, 6, 12, 24, 50 y 100 und.)</span>
-              <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center text-[11px]">
-                ${WHOLESALE_TIERS.map(
-                  (tQty) => `
-                    <div class="bg-white border border-neutral-200 py-1.5 px-1 rounded">
-                      <span class="block text-[9px] font-bold text-neutral-500">${tQty}+ und.</span>
-                      <span class="font-black text-emerald-700">S/ ${Number(pricing.tiers[tQty] ?? pricing.bulkRef).toFixed(2)}</span>
-                    </div>
-                  `
-                ).join('')}
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <button type="button" onclick="closeProductPreview()" class="bg-[#e5e7eb] hover:bg-neutral-300 text-[#0d1b2a] font-extrabold uppercase tracking-wide px-4 py-3 text-xs leading-tight text-center transition rounded">
-                CERRAR VENTANA
-              </button>
-              <button type="button" onclick="closeProductPreview(); openOrderModal('${escapeHtml(prod.id)}', '${escapeHtml(currentFabId)}');" class="bg-[#00a8e8] hover:bg-[#0090c7] text-white font-extrabold uppercase tracking-wide px-5 py-3 text-xs leading-tight text-center transition rounded">
-                PERSONALIZAR Y COMPRAR
-              </button>
-            </div>
+            <button onclick="closeProductPreview(); openOrderModal('${prod.id}', '${state.previewFabricId}');" class="w-full bg-[#00a8e8] text-white py-3 font-extrabold uppercase text-xs rounded">Personalizar y Comprar</button>
           </div>
         </div>
       `;
     }
 
-    function openOrderModal(productId, initialFabricId = null) {
-      const prod = state.products.find((p) => p.id === productId);
-      if (!prod) return;
-      const enabledFabrics = getEnabledFabricsForProduct(prod);
-      const chosenFabric =
-        initialFabricId && enabledFabrics.some((f) => f.id === initialFabricId)
-          ? initialFabricId
-          : enabledFabrics[0]
-          ? enabledFabrics[0].id
-          : 'reactivo_20';
-
-      state.orderModalState = {
-        productId,
-        fabricId: chosenFabric,
-        qty: '1',
-        clientName: '',
-        clientPhone: '',
-        customText: '',
-        lastCode: ''
-      };
+    function openOrderModal(id, fabricId) {
+      state.orderModalState = { productId: id, fabricId: fabricId || 'reactivo_20', qty: '1', clientName: '', clientPhone: '', customText: '' };
       renderOrderModal();
       document.getElementById('order-modal')?.classList.remove('hidden');
     }
@@ -2438,158 +407,128 @@
 
     function renderOrderModal() {
       const card = document.getElementById('order-modal-card');
-      const prod = state.products.find((p) => p.id === state.orderModalState.productId);
+      const prod = state.products.find(p => p.id === state.orderModalState.productId);
       if (!card || !prod) return;
 
       const om = state.orderModalState;
-      const poloFlag = isPoloProduct(prod);
-      const enabledFabrics = getEnabledFabricsForProduct(prod);
-      const nQty = Math.max(1, parseInt(om.qty, 10) || 1);
-      const pricing = getPricingInfoForProduct(prod, nQty, om.fabricId);
-      const unitPrice = pricing.activePrice;
-      const total = +(unitPrice * nQty).toFixed(2);
+      const pricing = getPricingInfoForProduct(prod, om.qty, om.fabricId);
+      const total = pricing.activePrice * (parseInt(om.qty, 10) || 1);
 
       card.innerHTML = `
-        <div class="flex items-start justify-between gap-3 border-b border-neutral-200 pb-3">
-          <div>
-            <span class="text-[11px] uppercase font-bold text-[#00a8e8] block">Personalizar Pedido</span>
-            <h3 class="text-lg font-black text-[#0d1b2a]">${escapeHtml(prod.name)}</h3>
-          </div>
-          <button type="button" onclick="closeOrderModal()" class="bg-[#0d1b2a] text-white px-3 py-1.5 text-xs font-bold uppercase rounded">Cerrar</button>
+        <div class="flex justify-between border-b pb-3">
+          <h3 class="font-black text-base">Comprar: ${escapeHtml(prod.name)}</h3>
+          <button onclick="closeOrderModal()" class="bg-[#0d1b2a] text-white px-3 py-1 text-xs font-bold rounded">Cerrar</button>
         </div>
-
-        ${
-          poloFlag
-            ? `<div>
-                 <label class="block text-xs font-bold text-[#582388] uppercase mb-1">Tipo de Tela</label>
-                 <select
-                   onchange="state.orderModalState.fabricId = this.value; renderOrderModal();"
-                   class="w-full bg-[#f4f6f8] border border-neutral-300 px-3.5 py-2 text-xs sm:text-sm font-bold text-[#0d1b2a] rounded"
-                 >
-                   ${enabledFabrics
-                     .map(
-                       (ft) =>
-                         `<option value="${ft.id}" ${ft.id === pricing.fabricId ? 'selected' : ''}>${escapeHtml(ft.label)}</option>`
-                     )
-                     .join('')}
-                 </select>
-               </div>`
-            : ''
-        }
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-3 text-xs">
           <div>
-            <label class="block text-xs font-bold text-[#0d1b2a] uppercase mb-1">Tu Nombre</label>
-            <input type="text" value="${escapeHtml(om.clientName)}" oninput="state.orderModalState.clientName = this.value" placeholder="Ej: Ana López" class="w-full bg-[#f4f6f8] border border-neutral-300 px-3.5 py-2.5 text-xs sm:text-sm text-[#0d1b2a] rounded" />
+            <label class="block font-bold mb-1">Cantidad</label>
+            <input type="number" min="1" value="${om.qty}" oninput="state.orderModalState.qty=this.value; renderOrderModal();" class="w-full border p-2 rounded" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#0d1b2a] uppercase mb-1">WhatsApp</label>
-            <input type="tel" value="${escapeHtml(om.clientPhone)}" oninput="state.orderModalState.clientPhone = this.value" placeholder="Ej: 987654321" class="w-full bg-[#f4f6f8] border border-neutral-300 px-3.5 py-2.5 text-xs sm:text-sm text-[#0d1b2a] rounded" />
+            <label class="block font-bold mb-1">Detalle de Diseño</label>
+            <textarea oninput="state.orderModalState.customText=this.value" placeholder="Nombres, franja, tallas..." class="w-full border p-2 rounded h-16">${om.customText}</textarea>
           </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-[#0d1b2a] uppercase mb-1">Cantidad (Aplica escala autom. 3, 6, 12, 24, 50, 100+)</label>
-          <input
-            type="number"
-            min="1"
-            value="${escapeHtml(om.qty)}"
-            oninput="state.orderModalState.qty = this.value; renderOrderModal();"
-            placeholder="Ej: 1, 3, 6, 12, 24, 50, 100"
-            class="w-full bg-[#f4f6f8] border border-neutral-300 px-3.5 py-2.5 text-sm font-bold text-[#0d1b2a] rounded"
-          />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-[#0d1b2a] uppercase mb-1">Detalle de Personalización</label>
-          <textarea oninput="state.orderModalState.customText = this.value" placeholder="Indica nombre, frase, talla o diseño..." class="w-full bg-[#f4f6f8] border border-neutral-300 px-3.5 py-2 text-xs sm:text-sm text-[#0d1b2a] h-20 rounded">${escapeHtml(om.customText)}</textarea>
-        </div>
-
-        <div class="bg-[#f4f6f8] border border-neutral-200 p-4 flex items-center justify-between rounded">
-          <div>
-            <span class="text-[11px] font-bold ${pricing.isWholesale ? 'text-emerald-700' : 'text-neutral-600'} block">
-              ${pricing.isWholesale ? `Precio Por Mayor (${pricing.activeTier}+ und.):` : 'Precio Unidad Base:'} S/ ${unitPrice.toFixed(2)}
-            </span>
-            <span class="text-xs font-bold text-[#0d1b2a]">Total Estimado (${nQty} und.):</span>
+          <div class="bg-[#f4f6f8] p-3 flex justify-between items-center rounded border">
+            <span>Total Estimado:</span>
+            <span class="font-black text-base text-emerald-700">S/ ${total.toFixed(2)}</span>
           </div>
-          <span class="text-xl sm:text-2xl font-black text-emerald-700">S/ ${total.toFixed(2)}</span>
+          <button onclick="confirmOrderFromModal()" class="w-full bg-[#00a8e8] text-white py-3 font-extrabold uppercase rounded">Agregar al Carrito</button>
         </div>
-
-        ${
-          om.lastCode
-            ? `<div class="bg-emerald-50 border border-emerald-300 p-3.5 text-xs text-emerald-900 flex items-center justify-between gap-2 rounded">
-                 <div>
-                   <span class="font-bold block">Código Único Generado: ${escapeHtml(om.lastCode)}</span>
-                   <span>Puedes rastrear este código en Rastrear Pedido.</span>
-                 </div>
-                 <button type="button" onclick="closeOrderModal(); state.trackCode='${escapeHtml(om.lastCode)}'; setActiveView('track');" class="bg-[#0d1b2a] text-white font-bold uppercase px-3 py-1.5 rounded">Rastrear</button>
-               </div>`
-            : ''
-        }
-
-        <button type="button" onclick="confirmOrderFromModal()" class="w-full bg-[#00a8e8] hover:bg-[#0090c7] text-white font-bold uppercase tracking-wider py-3 text-xs sm:text-sm transition rounded">
-          Generar Código y Enviar Pedido
-        </button>
       `;
     }
 
     function confirmOrderFromModal() {
       const om = state.orderModalState;
-      const prod = state.products.find((p) => p.id === om.productId);
-      if (!prod) return;
-      if (!om.clientName.trim() || !om.clientPhone.trim()) {
-        return showToast('Ingresa tu nombre y número de WhatsApp.', 'error');
+      addToCart(om.productId, om.fabricId, om.qty, om.customText);
+      closeOrderModal();
+      openCartModal();
+    }
+
+    function renderCatalogView() {
+      const slide = state.bannerSlides[0];
+      return `
+        <div class="space-y-8">
+          <section class="relative h-64 sm:h-80 bg-[#f7f4eb] border rounded overflow-hidden">
+            <img src="${slide.image}" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-r from-white/90 to-transparent flex items-center p-8">
+              <div class="max-w-md space-y-2">
+                <h2 class="text-3xl font-black text-[#582388]">${escapeHtml(slide.title)}</h2>
+                <p class="bg-[#facc15] text-[#0d1b2a] font-bold text-xs inline-block px-2 py-1">${escapeHtml(slide.subtitle)}</p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-black text-center uppercase tracking-wider mb-4">PRODUCTOS DESTACADOS</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              ${state.products.map(prod => `
+                <div class="border rounded p-4 flex flex-col justify-between space-y-3 bg-white shadow-xs">
+                  <img src="${prod.image}" class="h-44 w-full object-cover rounded cursor-pointer" onclick="openProductPreview('${prod.id}')" />
+                  <div>
+                    <h3 class="font-bold text-sm">${escapeHtml(prod.name)}</h3>
+                    <p class="text-xs text-neutral-500 line-clamp-2 mt-1">${escapeHtml(prod.description)}</p>
+                  </div>
+                  <div class="flex justify-between items-center border-t pt-2">
+                    <span class="font-black text-sm text-emerald-700">S/ ${prod.priceUnit.toFixed(2)}</span>
+                    <button onclick="openProductPreview('${prod.id}')" class="bg-[#6b2ea3] text-white px-3 py-1.5 text-xs font-bold uppercase rounded">Ver Detalle</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderTrackView() {
+      return `
+        <div class="max-w-xl mx-auto py-8 bg-white border p-6 rounded space-y-4 shadow-sm">
+          <h2 class="text-xl font-black text-center uppercase">Rastrear Pedido</h2>
+          <div class="flex gap-2">
+            <input type="text" id="track-input" placeholder="Ej: ADS-1001" class="flex-grow border p-2 text-xs rounded uppercase font-bold" />
+            <button onclick="showToast('Pedido no encontrado en modo demo.', 'error')" class="bg-[#00a8e8] text-white px-4 py-2 font-bold text-xs uppercase rounded">Buscar</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminView() {
+      if (!state.isAdmin) {
+        return `
+          <div class="max-w-sm mx-auto py-8 bg-white border p-6 rounded space-y-4 shadow-sm">
+            <h2 class="text-xl font-black text-center uppercase">Ingreso Dashboard</h2>
+            <input id="admin-user" type="text" placeholder="Usuario (admin)" class="w-full border p-2 text-xs rounded" />
+            <input id="admin-pass" type="password" placeholder="Contraseña (1234)" class="w-full border p-2 text-xs rounded" />
+            <button onclick="if(document.getElementById('admin-user').value==='admin'&&document.getElementById('admin-pass').value==='1234'){state.isAdmin=true; renderApp();}else{showToast('Credenciales incorrectas','error');}" class="w-full bg-[#0d1b2a] text-white py-2 font-bold text-xs uppercase rounded">Ingresar</button>
+          </div>
+        `;
       }
-
-      const poloFlag = isPoloProduct(prod);
-      const enabledFabrics = getEnabledFabricsForProduct(prod);
-      const chosenFabricObj = enabledFabrics.find((f) => f.id === om.fabricId) || enabledFabrics[0];
-      const nQty = Math.max(1, parseInt(om.qty, 10) || 1);
-      const pricing = getPricingInfoForProduct(prod, nQty, om.fabricId);
-      const unitPrice = pricing.activePrice;
-      const total = +(unitPrice * nQty).toFixed(2);
-      const code = generateUniqueOrderCode();
-
-      const newOrder = {
-        id: code,
-        customerName: om.clientName.trim(),
-        phone: om.clientPhone.trim(),
-        productName: prod.name,
-        category: prod.category || '',
-        subcategory: prod.subcategory || '',
-        fabric: poloFlag && chosenFabricObj ? chosenFabricObj.label : '',
-        qty: nQty,
-        unitPrice,
-        totalPrice: total,
-        customText: om.customText.trim() || 'Coordinar diseño por WhatsApp',
-        status: 'Recibido',
-        createdAt: new Date().toLocaleString()
-      };
-
-      state.orders = [newOrder, ...state.orders];
-      saveStorage('ads_orders_v6', state.orders);
-      updateHeaderOrderCount();
-      state.orderModalState.lastCode = code;
-      state.trackCode = code;
-      state.foundOrder = newOrder;
-
-      showToast(`Pedido ${code} generado.`, 'success');
-      renderOrderModal();
+      return `
+        <div class="space-y-6">
+          <div class="flex justify-between items-center bg-[#f4f6f8] p-4 border rounded">
+            <h2 class="font-black text-lg">Panel Administrador</h2>
+            <button onclick="state.isAdmin=false; renderApp();" class="bg-red-600 text-white px-3 py-1 text-xs font-bold uppercase rounded">Cerrar Sesión</button>
+          </div>
+          <div class="bg-white border p-4 rounded space-y-3">
+            <h3 class="font-bold text-sm">Gestionar Productos Existentes</h3>
+            ${state.products.map(p => `
+              <div class="flex justify-between items-center border-b pb-2 text-xs">
+                <span>${p.name} - S/ ${p.priceUnit}</span>
+                <button onclick="state.products=state.products.filter(x=>x.id!='${p.id}'); renderApp();" class="text-red-600 font-bold">Eliminar</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
     }
 
     function renderApp() {
       updateHeaderOrderCount();
-      applyBrandLogoAndFavicon();
-      applyStoreContactInfo();
       const container = document.getElementById('app-content');
       if (!container) return;
-      if (state.view === 'track') {
-        container.innerHTML = renderTrackView();
-      } else if (state.view === 'admin') {
-        container.innerHTML = renderAdminView();
-      } else {
-        container.innerHTML = renderCatalogView();
-      }
+      if (state.view === 'track') container.innerHTML = renderTrackView();
+      else if (state.view === 'admin') container.innerHTML = renderAdminView();
+      else container.innerHTML = renderCatalogView();
     }
 
     renderApp();
