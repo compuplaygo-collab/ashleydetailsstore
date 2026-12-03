@@ -11,11 +11,16 @@
     body { font-family: 'Inter', sans-serif; }
     .scrollbar-none::-webkit-scrollbar { display: none; }
     .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideAnimation {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .animate-banner-img { animation: slideAnimation 8s ease-in-out infinite; }
   </style>
 </head>
-<body class="bg-white text-neutral-800 antialiased selection:bg-[#00a8e8]/20 selection:text-[#0d1b2a]">
-  <!-- Notificación Toast -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-[70] max-w-sm space-y-2"></div>
+<body class="bg-slate-50 text-neutral-800 antialiased selection:bg-[#6b2ea3]/20 selection:text-[#3b155e]">
+  <!-- Contenedor de Alertas Toast -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[80] max-w-sm space-y-2"></div>
 
   <!-- Barra Superior Corporativa -->
   <div class="bg-gradient-to-r from-[#3b155e] via-[#4d1c7a] to-[#3b155e] text-white text-[11px] sm:text-xs border-b border-[#692ba3]/60">
@@ -36,7 +41,7 @@
   <header class="bg-gradient-to-r from-[#582388] via-[#6b2ea3] to-[#521f80] text-white border-b border-[#7d39bc]/70 sticky top-0 z-40 shadow-md">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3 cursor-pointer" onclick="setActiveView('catalog')">
-        <div class="h-12 sm:h-14 px-2.5 flex items-center justify-center shrink-0" data-brand-logo-slot>
+        <div class="h-12 sm:h-14 px-2.5 flex items-center justify-center shrink-0" id="header-logo-container">
           <svg viewBox="0 0 360 135" class="h-full w-auto text-white fill-current" role="img" aria-label="Ashley Details Store">
             <path d="M188 18c-8-12-26-10-24 4 1 8 10 12 21 15 11-3 20-7 21-15 2-14-16-16-18-4zm-3 22h-44l-7 8h51V40zm10 0h44l7 8h-51V40z" />
             <text x="16" y="88" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="68" letter-spacing="-1">Ashley</text>
@@ -58,11 +63,11 @@
           <svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8V6.5a5 5 0 0 0-9.9-1 1 1 0 1 0 1.96.4A3 3 0 0 1 15 6.5V8H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1zm-5 5a1.5 1.5 0 0 1 .75 2.8V17.5a.75.75 0 0 1-1.5 0v-1.7A1.5 1.5 0 0 1 12 13z" /></svg>
           <span class="text-left"><span class="block">Ingreso</span><span class="block">de usuarios</span></span>
         </button>
-        <button type="button" onclick="openCartModal()" class="flex items-center gap-2.5 px-2.5 py-2 text-white hover:text-purple-100 transition text-left">
-          <svg class="w-8 h-8 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M2.25 3a.75.75 0 0 0 0 1.5h1.52l2.14 9.63A2.25 2.25 0 0 0 8.11 16h9.64a2.25 2.25 0 0 0 2.19-1.74l1.51-6.51A.75.75 0 0 0 20.72 6.8H5.83l-.46-2.09A1.5 1.5 0 0 0 3.91 3.5H2.25zm6.11 15.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" /></svg>
+        <button type="button" onclick="openCartModal()" class="flex items-center gap-2.5 px-3 py-2 bg-purple-900/40 hover:bg-purple-900/60 rounded-lg border border-purple-300/30 text-white transition text-left">
+          <svg class="w-7 h-7 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M2.25 3a.75.75 0 0 0 0 1.5h1.52l2.14 9.63A2.25 2.25 0 0 0 8.11 16h9.64a2.25 2.25 0 0 0 2.19-1.74l1.51-6.51A.75.75 0 0 0 20.72 6.8H5.83l-.46-2.09A1.5 1.5 0 0 0 3.91 3.5H2.25zm6.11 15.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" /></svg>
           <span class="leading-tight">
             <span class="block text-xs font-extrabold">Mi pedido</span>
-            <span id="header-order-count" class="block text-xs text-purple-100 font-semibold">0 item(s)</span>
+            <span id="header-order-count" class="block text-xs text-purple-200 font-bold">0 item(s)</span>
           </span>
         </button>
       </nav>
@@ -70,41 +75,40 @@
   </header>
 
   <!-- Barra de Menús Superior Blanca -->
-  <div class="bg-white border-b border-neutral-200 shadow-xs">
+  <div class="bg-white border-b border-neutral-200 shadow-xs sticky top-[73px] z-30">
     <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-center gap-5 sm:gap-8 overflow-x-auto scrollbar-none text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#5b2a86]">
       <button type="button" onclick="setActiveView('catalog')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">INICIO</button>
-      <button type="button" onclick="state.showCategoriesPanel=true; renderApp();" class="whitespace-nowrap hover:text-[#6b2ea3] transition">PRODUCTOS</button>
-      <button type="button" onclick="setActiveView('catalog')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">LO NUEVO / OFF%</button>
-      <button type="button" onclick="state.showCategoriesPanel=true; renderApp();" class="whitespace-nowrap hover:text-[#6b2ea3] transition">CATÁLOGOS</button>
-      <button type="button" onclick="setActiveView('track')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">TRABAJOS ENTREGADOS ▾</button>
-      <button type="button" onclick="setActiveView('admin')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">CONTÁCTENOS</button>
+      <button type="button" onclick="setActiveView('catalog')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">PRODUCTOS DESTACADOS</button>
+      <button type="button" onclick="setActiveView('catalog')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">ÚLTIMOS ARTÍCULOS</button>
+      <button type="button" onclick="setActiveView('track')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">SEGUIMIENTO DE PEDIDOS</button>
+      <button type="button" onclick="setActiveView('admin')" class="whitespace-nowrap hover:text-[#6b2ea3] transition">PANEL ADMIN</button>
     </div>
   </div>
 
-  <!-- Contenido Dinámico -->
+  <!-- Contenido Dinámico Principal -->
   <main id="app-content" class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:py-8"></main>
 
   <!-- Pie de Página -->
   <footer class="bg-[#0d1b2a] text-slate-300 border-t border-slate-800 mt-12">
     <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-xs">
       <div class="space-y-3">
-        <div class="h-14 inline-flex items-center" data-brand-logo-slot>
+        <div class="h-14 inline-flex items-center" id="footer-logo-container">
           <svg viewBox="0 0 360 135" class="h-full w-auto text-white fill-current"><path d="M188 18c-8-12-26-10-24 4 1 8 10 12 21 15 11-3 20-7 21-15 2-14-16-16-18-4zm-3 22h-44l-7 8h51V40zm10 0h44l7 8h-51V40z" /><text x="16" y="88" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="68" letter-spacing="-1">Ashley</text><text x="46" y="114" font-family="sans-serif" font-weight="800" font-size="22" letter-spacing="4">DETAILS STORE</text><path d="M18 124h142l12-6 12 6 12-6 12 6h142l-138 3-12-3-12 3-12-3H18z" /></svg>
         </div>
         <p class="text-slate-400 leading-relaxed">Producción de artículos personalizados, regalos y estampados de calidad para clientes y empresas en todo el Perú.</p>
       </div>
       <div class="space-y-2">
-        <h4 class="text-white font-black uppercase tracking-wider text-sm">Secciones</h4>
+        <h4 class="text-white font-black uppercase tracking-wider text-sm">Navegación</h4>
         <ul class="space-y-1.5">
-          <li><button type="button" onclick="setActiveView('catalog')" class="hover:text-[#00a8e8]">Catálogo de Productos</button></li>
-          <li><button type="button" onclick="setActiveView('track')" class="hover:text-[#00a8e8]">Rastrear Pedido</button></li>
-          <li><button type="button" onclick="setActiveView('admin')" class="hover:text-[#00a8e8]">Panel de Administración</button></li>
+          <li><button type="button" onclick="setActiveView('catalog')" class="hover:text-purple-300">Catálogo de Productos</button></li>
+          <li><button type="button" onclick="setActiveView('track')" class="hover:text-purple-300">Rastrear mi Pedido</button></li>
+          <li><button type="button" onclick="setActiveView('admin')" class="hover:text-purple-300">Panel Administrador</button></li>
         </ul>
       </div>
       <div class="space-y-2" id="footer-contact-info">
         <h4 class="text-white font-black uppercase tracking-wider text-sm">Contacto y Envíos</h4>
         <p class="text-slate-400">WhatsApp: +51 987 654 321</p>
-        <p class="text-slate-400">Envíos: inDrive · Olva Courier · Shalom.com.pe</p>
+        <p class="text-slate-400">Envíos: inDrive · Olva Courier · Shalom</p>
         <p class="text-slate-400">Pagos: Yape · Transferencia · Depósito BCP</p>
       </div>
     </div>
@@ -113,24 +117,17 @@
     </div>
   </footer>
 
-  <!-- Modal Vista Previa -->
+  <!-- MODAL VISTA PREVIA Y PERSONALIZACIÓN DE PRODUCTO -->
   <div id="preview-modal" onclick="closeProductPreview()" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div id="preview-modal-card" onclick="event.stopPropagation()" class="bg-white text-neutral-800 border border-neutral-200 max-w-4xl w-full p-5 sm:p-7 shadow-2xl space-y-6 my-auto rounded-lg"></div>
+    <div id="preview-modal-card" onclick="event.stopPropagation()" class="bg-white text-neutral-800 border border-neutral-200 max-w-4xl w-full p-5 sm:p-7 shadow-2xl space-y-6 my-auto rounded-xl"></div>
   </div>
 
-  <!-- Modal Carrito -->
+  <!-- MODAL CARRITO ACUMULATIVO -->
   <div id="cart-modal" onclick="closeCartModal()" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div id="cart-modal-card" onclick="event.stopPropagation()" class="bg-white text-neutral-800 border border-neutral-200 max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto rounded-lg"></div>
-  </div>
-
-  <!-- Modal Personalización Directa -->
-  <div id="order-modal" onclick="closeOrderModal()" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-    <div id="order-modal-card" onclick="event.stopPropagation()" class="bg-white text-neutral-800 border border-neutral-200 max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto rounded-lg"></div>
+    <div id="cart-modal-card" onclick="event.stopPropagation()" class="bg-white text-neutral-800 border border-neutral-200 max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto rounded-xl"></div>
   </div>
 
   <script>
-    const DEFAULT_LOGO_SVG_DATA = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 135" fill="white"><path d="M188 18c-8-12-26-10-24 4 1 8 10 12 21 15 11-3 20-7 21-15 2-14-16-16-18-4zm-3 22h-44l-7 8h51V40zm10 0h44l7 8h-51V40z"/><text x="16" y="88" font-family="Georgia, serif" font-style="italic" font-weight="900" font-size="68" letter-spacing="-1">Ashley</text><text x="46" y="114" font-family="sans-serif" font-weight="800" font-size="22" letter-spacing="4">DETAILS STORE</text><path d="M18 124h142l12-6 12 6 12-6 12 6h142l-138 3-12-3-12 3-12-3H18z"/></svg>');
-    const MAX_PRODUCT_IMAGES = 15;
     const WHOLESALE_TIERS = [3, 6, 12, 24, 50, 100];
     const FALLBACK_IMG = 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&q=80';
     const ORDER_STATUSES = ['Recibido', 'Diseñando', 'Sublimando', 'Listo', 'En proceso de envío', 'Entregado'];
@@ -145,7 +142,14 @@
     function buildDefaultWholesaleTiers(priceUnit, priceBulk) {
       const u = Number(priceUnit) || 25;
       const b = Number(priceBulk) || 18;
-      return { 3: +(u * 0.92).toFixed(2), 6: +(u * 0.85).toFixed(2), 12: b, 24: +(b * 0.94).toFixed(2), 50: +(b * 0.88).toFixed(2), 100: +(b * 0.82).toFixed(2) };
+      return { 
+        3: +(u * 0.92).toFixed(2), 
+        6: +(u * 0.85).toFixed(2), 
+        12: b, 
+        24: +(b * 0.94).toFixed(2), 
+        50: +(b * 0.88).toFixed(2), 
+        100: +(b * 0.82).toFixed(2) 
+      };
     }
 
     function buildDefaultFabricConfig() {
@@ -158,51 +162,74 @@
     }
 
     const INITIAL_PRODUCTS = [
-      { id: 'polo-algodon', name: 'Polo Algodón Personalizado', category: 'Ropa', subcategory: 'Polos', priceUnit: 25, priceBulk: 18, bulkMin: 3, wholesaleTiers: buildDefaultWholesaleTiers(25, 18), description: 'Estampado DTF de alta definición.', image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&q=80', badge: 'Más Vendido', isPolo: true, fabricPrices: buildDefaultFabricConfig() },
-      { id: 'taza-blanca', name: 'Taza Blanca 11oz', category: 'Tazas', subcategory: 'Taza Blanca 11oz', priceUnit: 15, priceBulk: 10, bulkMin: 3, wholesaleTiers: { 3: 14, 6: 12.5, 12: 10, 24: 9.5, 50: 9, 100: 8.5 }, description: 'Taza de cerámica brillante.', image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80', badge: 'Sublimación HD', isPolo: false, fabricPrices: buildDefaultFabricConfig() },
-      { id: 'taza-magica', name: 'Taza Mágica 11oz', category: 'Tazas', subcategory: 'Taza Mágica 11oz', priceUnit: 20, priceBulk: 15, bulkMin: 3, wholesaleTiers: { 3: 18.5, 6: 17, 12: 15, 24: 14, 50: 13.5, 100: 13 }, description: 'Revela el diseño al verter líquido caliente.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&q=80', badge: 'Sorpresa', isPolo: false, fabricPrices: buildDefaultFabricConfig() }
+      { id: 'polo-algodon', name: 'Polo Personalizado Algodón DTF', category: 'Ropa', subcategory: 'Polos', priceUnit: 25, priceBulk: 18, bulkMin: 3, wholesaleTiers: buildDefaultWholesaleTiers(25, 18), description: 'Polo 100% algodón reactivo con estampado DTF ultra duradero.', image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&q=80', badge: 'Más Vendido', isPolo: true, fabricPrices: buildDefaultFabricConfig() },
+      { id: 'taza-blanca', name: 'Taza Blanca Sublimada 11oz', category: 'Tazas', subcategory: 'Taza Blanca 11oz', priceUnit: 15, priceBulk: 10, bulkMin: 3, wholesaleTiers: { 3: 14, 6: 12.5, 12: 10, 24: 9.5, 50: 9, 100: 8.5 }, description: 'Taza de cerámica brillante apta para microondas.', image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80', badge: 'Popular', isPolo: false, fabricPrices: buildDefaultFabricConfig() },
+      { id: 'taza-magica', name: 'Taza Mágica Neón 11oz', category: 'Tazas', subcategory: 'Taza Mágica 11oz', priceUnit: 22, priceBulk: 15, bulkMin: 3, wholesaleTiers: { 3: 20, 6: 17.5, 12: 15, 24: 14, 50: 13.5, 100: 13 }, description: 'Revela el diseño al verter agua caliente.', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&q=80', badge: 'Sorpresa ✨', isPolo: false, fabricPrices: buildDefaultFabricConfig() },
+      { id: 'tomatodo-aluminio', name: 'Tomatodo Deporte Aluminio 750ml', category: 'Tomatodos', subcategory: 'Metálico', priceUnit: 28, priceBulk: 19, bulkMin: 3, wholesaleTiers: { 3: 25, 6: 22, 12: 19, 24: 17.5, 50: 16, 100: 15 }, description: 'Tomatodo liviano con tapa hermética y mosquetón.', image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600&q=80', badge: 'Deportivo', isPolo: false, fabricPrices: buildDefaultFabricConfig() }
+    ];
+
+    const INITIAL_ORDERS = [
+      {
+        id: 'ADS-1001',
+        clientName: 'Yerson / 060993',
+        phone: '+51 987 654 321',
+        items: [{ name: 'Polo Personalizado Algodón DTF', qty: 2, subtotal: 50 }],
+        total: 50.00,
+        status: 'Diseñando',
+        statusIndex: 1,
+        steps: [
+          { status: 'Recibido', text: 'Pedido registrado en sistema.', date: '2026-11-28', image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=300&q=80' },
+          { status: 'Diseñando', text: 'Preparando vector y prueba de color.', date: '2026-11-29', image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=300&q=80' },
+          { status: 'Sublimando', text: 'Estampado DTF en prensa térmica.', date: '', image: '' },
+          { status: 'Listo', text: 'Empacado y verificado.', date: '', image: '' },
+          { status: 'En proceso de envío', text: 'En camino con la agencia Shalom.', date: '', image: '' },
+          { status: 'Entregado', text: 'Entregado al cliente.', date: '', image: '' }
+        ]
+      }
     ];
 
     const state = {
       view: 'catalog',
-      categoryTree: { Ropa: ['Polos'], Tazas: ['Taza Blanca 11oz', 'Taza Mágica 11oz'] },
       products: INITIAL_PRODUCTS,
-      orders: [],
+      orders: INITIAL_ORDERS,
       cart: [],
-      storeContact: { phone: '+51 987 654 321', email: 'pedidos@ashleydetails.pe', shippingMethods: 'Olva / Shalom', paymentMethods: 'Yape / BCP' },
-      adminCreds: { user: 'admin', pass: '1234' },
+      isAdmin: false,
+      bannerSlides: [
+        { id: 'b1', title: 'Polos y Regalos Personalizados', subtitle: 'Calidad Premium DTF y Sublimación HD', image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=1400&q=80' },
+        { id: 'b2', title: 'Tazas Mágicas y Tomatodos', subtitle: 'Sorprende con diseños únicos e inolvidables', image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1400&q=80' }
+      ],
+      activeSlideIndex: 0,
       featuredItems: [
-        { id: 'f1', title: 'Identificador De Maletas', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80', productId: 'polo-algodon' },
-        { id: 'f2', title: 'Taza Mágica Neón', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=500&q=80', productId: 'taza-magica' }
+        { id: 'f1', title: 'Polo Algodón DTF', image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&q=80', productId: 'polo-algodon' },
+        { id: 'f2', title: 'Taza Mágica Neón', image: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&q=80', productId: 'taza-magica' }
       ],
       articles: [
-        { id: 'a1', title: 'Tips: Mejora la imagen de tu marca', date: '2026-10-07', summary: 'Recomendaciones corporativas.', content: 'Usa prendas reactivas y regalos útiles.', image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80' }
+        { id: 'a1', title: '¿Cómo cuidar tu polo estampado DTF?', date: '2026-11-30', summary: 'Lavar con agua fría al revés y no usar secadora a altas temperaturas para máxima duración.', image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80' }
       ],
-      bannerSlides: [
-        { id: 'b1', title: 'Polos y Regalos Personalizados', subtitle: 'Calidad Premium DTF y Sublimación', image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=1400&q=80' }
-      ],
-      shippingBanner: { title: 'ENVIAMOS REGALOS PERSONALIZADOS PARA TODO EL PERÚ', description: 'Envíos rápidos a todas las provincias de Perú.', image: 'https://images.unsplash.com/photo-1526778537897-66e6f6b4b38b?w=800&q=80' },
-      bannerIndex: 0,
-      selectedCategory: 'Todos',
-      selectedSubcategory: 'Todas',
-      showCategoriesPanel: false,
-      searchTerm: '',
-      trackCode: '',
-      foundOrder: null,
-      isAdmin: false,
+      shippingBanner: { title: 'ENVIAMOS REGALOS PERSONALIZADOS PARA TODO EL PERÚ', description: 'Envíos garantizados y rápidos por Olva Courier, Shalom e inDrive a todas las regiones.', image: 'https://images.unsplash.com/photo-1526778537897-66e6f6b4b38b?w=800&q=80' },
       previewProductId: null,
       previewFabricId: 'reactivo_20',
-      orderModalState: { productId: null, fabricId: 'reactivo_20', qty: '1', clientName: '', clientPhone: '', customText: '' }
+      previewQty: 1,
+      previewCustomText: ''
     };
+
+    // Auto-carrusel de banners cada 5 segundos
+    setInterval(() => {
+      if (state.view === 'catalog' && state.bannerSlides.length > 1) {
+        state.activeSlideIndex = (state.activeSlideIndex + 1) % state.bannerSlides.length;
+        const bannerContainer = document.getElementById('catalog-banner-container');
+        if (bannerContainer) renderCatalogBanner(bannerContainer);
+      }
+    }, 5000);
 
     function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
       if (!container) return;
       const el = document.createElement('div');
-      el.className = `px-4 py-3 rounded shadow-xl border text-xs font-bold ${type === 'error' ? 'bg-red-50 text-red-800 border-red-300' : 'bg-emerald-50 text-emerald-900 border-emerald-300'}`;
+      el.className = `px-4 py-3 rounded-lg shadow-xl border text-xs font-bold transition-all duration-300 ${type === 'error' ? 'bg-red-50 text-red-800 border-red-300' : 'bg-emerald-50 text-emerald-900 border-emerald-300'}`;
       el.textContent = msg;
       container.appendChild(el);
-      setTimeout(() => el.remove(), 3000);
+      setTimeout(() => el.remove(), 3500);
     }
 
     function escapeHtml(str) {
@@ -243,6 +270,7 @@
     function setActiveView(view) {
       state.view = view;
       renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function updateHeaderOrderCount() {
@@ -252,25 +280,29 @@
       el.textContent = `${totalCount} item(s)`;
     }
 
+    // CARRITO ACUMULATIVO
     function addToCart(prodId, fabricId, qty, customText) {
       const prod = state.products.find(p => p.id === prodId);
       if (!prod) return;
-      const pricing = getPricingInfoForProduct(prod, qty, fabricId);
+      const parsedQty = Math.max(1, parseInt(qty, 10) || 1);
+      const pricing = getPricingInfoForProduct(prod, parsedQty, fabricId);
       const fabObj = FABRIC_TYPES.find(f => f.id === fabricId);
+      
       const newItem = {
-        cartId: 'cart-' + Date.now(),
+        cartId: 'cart-' + Date.now() + '-' + Math.floor(Math.random()*1000),
         productId: prod.id,
         name: prod.name,
-        fabricLabel: fabObj ? fabObj.label : '',
-        qty: parseInt(qty, 10) || 1,
+        fabricLabel: isPoloProduct(prod) && fabObj ? fabObj.label : '',
+        qty: parsedQty,
         unitPrice: pricing.activePrice,
-        totalPrice: +(pricing.activePrice * qty).toFixed(2),
-        customText: customText || 'Coordinar detalle por WhatsApp',
+        totalPrice: +(pricing.activePrice * parsedQty).toFixed(2),
+        customText: customText || 'Coordinar detalle del estampado por WhatsApp',
         image: prod.image || FALLBACK_IMG
       };
+
       state.cart.push(newItem);
       updateHeaderOrderCount();
-      showToast(`"${prod.name}" agregado a tu lista.`, 'success');
+      showToast(`¡"${prod.name}" fue agregado a tu lista!`, 'success');
     }
 
     function removeFromCart(cartId) {
@@ -295,33 +327,50 @@
 
       card.innerHTML = `
         <div class="flex items-center justify-between border-b pb-3">
-          <h3 class="font-black text-lg">Mi Carrito (${state.cart.length} productos)</h3>
-          <button onclick="closeCartModal()" class="bg-[#0d1b2a] text-white px-3 py-1 text-xs font-bold rounded">Cerrar</button>
+          <div>
+            <h3 class="font-black text-lg text-[#582388]">Mi Lista de Pedido</h3>
+            <span class="text-xs text-neutral-500">${state.cart.length} tipo(s) de producto agregados</span>
+          </div>
+          <button onclick="closeCartModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 text-xs font-bold rounded-lg transition">Cerrar</button>
         </div>
-        ${state.cart.length === 0 ? '<p class="text-center py-6 text-xs text-neutral-500">Tu carrito está vacío.</p>' : `
-          <div class="space-y-3 max-h-64 overflow-y-auto pr-1">
+        ${state.cart.length === 0 ? `
+          <div class="py-10 text-center space-y-3">
+            <svg class="w-12 h-12 text-slate-300 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+            <p class="text-xs text-neutral-500 font-medium">Tu carrito está vacío. Agrega tus productos favoritos del catálogo.</p>
+          </div>
+        ` : `
+          <div class="space-y-3 max-h-72 overflow-y-auto pr-1">
             ${state.cart.map(item => `
-              <div class="flex items-center justify-between border p-2 text-xs rounded bg-[#f4f6f8]">
-                <div>
-                  <h4 class="font-bold">${escapeHtml(item.name)}</h4>
-                  ${item.fabricLabel ? `<span class="block text-[10px] text-[#582388] font-bold">${item.fabricLabel}</span>` : ''}
-                  <span>${item.qty} und. x S/ ${item.unitPrice.toFixed(2)}</span>
+              <div class="flex items-center justify-between border border-slate-200 p-3 text-xs rounded-xl bg-slate-50 gap-3">
+                <img src="${item.image}" class="w-12 h-12 object-cover rounded-lg shrink-0 border" />
+                <div class="flex-grow">
+                  <h4 class="font-bold text-slate-800">${escapeHtml(item.name)}</h4>
+                  ${item.fabricLabel ? `<span class="block text-[10px] text-purple-700 font-bold">${escapeHtml(item.fabricLabel)}</span>` : ''}
+                  <div class="text-[11px] text-slate-500 mt-0.5">
+                    <span>Cant: <strong>${item.qty}</strong></span> · 
+                    <span>S/ ${item.unitPrice.toFixed(2)} c/u</span>
+                  </div>
                 </div>
-                <div class="text-right">
-                  <span class="font-black text-emerald-700 block">S/ ${item.totalPrice.toFixed(2)}</span>
-                  <button onclick="removeFromCart('${item.cartId}')" class="text-red-600 font-bold text-[10px]">Eliminar</button>
+                <div class="text-right shrink-0">
+                  <span class="font-black text-emerald-700 text-sm block">S/ ${item.totalPrice.toFixed(2)}</span>
+                  <button onclick="removeFromCart('${item.cartId}')" class="text-red-600 hover:underline font-bold text-[10px] mt-1">Eliminar</button>
                 </div>
               </div>
             `).join('')}
           </div>
-          <div class="border-t pt-3 space-y-2">
-            <div class="flex justify-between font-black text-sm">
-              <span>TOTAL:</span>
+          <div class="border-t pt-4 space-y-3">
+            <div class="flex justify-between items-center font-black text-base bg-purple-50 p-3 rounded-lg border border-purple-100">
+              <span class="text-[#582388]">TOTAL DEL PEDIDO:</span>
               <span class="text-emerald-700">S/ ${total.toFixed(2)}</span>
             </div>
-            <input id="cart-name" type="text" placeholder="Tu Nombre Completo" class="w-full border p-2 text-xs rounded" />
-            <input id="cart-phone" type="tel" placeholder="Tu WhatsApp" class="w-full border p-2 text-xs rounded" />
-            <button onclick="checkoutCartWhatsApp()" class="w-full bg-[#00a8e8] text-white py-3 font-extrabold uppercase text-xs rounded">Finalizar Compra por WhatsApp</button>
+            <div class="space-y-2">
+              <input id="cart-name" type="text" placeholder="Tu Nombre Completo *" class="w-full border border-slate-300 p-2.5 text-xs rounded-lg font-medium" />
+              <input id="cart-phone" type="tel" placeholder="Tu Número de WhatsApp *" class="w-full border border-slate-300 p-2.5 text-xs rounded-lg font-medium" />
+            </div>
+            <button onclick="checkoutCartWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 font-extrabold uppercase text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 0C5.394 0 0 5.394 0 12.031c0 2.12.553 4.187 1.602 6.007L.05 23.95l6.096-1.597A11.97 11.97 0 0 0 12.03 24c6.638 0 12.031-5.394 12.031-12.031C24.062 5.394 18.669 0 12.031 0zm6.812 17.025c-.28.788-1.637 1.505-2.25 1.562-.612.057-1.405.284-4.575-.989-3.766-1.514-6.196-5.341-6.386-5.594-.189-.253-1.53-2.037-1.53-3.886 0-1.85 .969-2.756 1.312-3.125.343-.369.75-.462 1-.462.25 0 .5 0 .719.012.23.013.535-.088.837.638.312.75 1.062 2.594 1.156 2.788.094.194.156.419.031.669-.125.25-.188.406-.375.625-.188.219-.394.488-.562.656-.188.188-.385.394-.166.769.219.375.969 1.6 2.081 2.594 1.431 1.275 2.637 1.669 3.012 1.856.375.188.594.156.812-.094.219-.25.938-1.094 1.188-1.469.25-.375.5-.312.844-.188.344.125 2.188 1.031 2.562 1.219.375.188.625.281.719.438.094.156.094.906-.188 1.694z"/></svg>
+              <span>Enviar Pedido por WhatsApp</span>
+            </button>
           </div>
         `}
       `;
@@ -330,27 +379,64 @@
     function checkoutCartWhatsApp() {
       const name = (document.getElementById('cart-name')?.value || '').trim();
       const phone = (document.getElementById('cart-phone')?.value || '').trim();
-      if (!name || !phone) return showToast('Ingresa tu nombre y teléfono.', 'error');
-      
-      const code = 'ADS-' + Math.floor(1000 + Math.random() * 9000);
-      let msg = `🛍️ *NUEVO PEDIDO - ASHLEY DETAILS STORE*\n📌 Code: ${code}\n👤 Cliente: ${name}\n📞 Tel: ${phone}\n\n`;
-      state.cart.forEach((i, idx) => {
-        msg += `${idx + 1}. *${i.name}* ${i.fabricLabel ? `(${i.fabricLabel})` : ''} x${i.qty} = S/ ${i.totalPrice.toFixed(2)}\n`;
-      });
+      if (!name || !phone) return showToast('Por favor completa tu nombre y número de WhatsApp.', 'error');
+
+      const trackingCode = 'ADS-' + Math.floor(1000 + Math.random() * 9000);
       const total = state.cart.reduce((s, i) => s + i.totalPrice, 0);
-      msg += `\n💰 *TOTAL:* S/ ${total.toFixed(2)}`;
+
+      // Registrar pedido en el módulo de seguimiento
+      const newOrder = {
+        id: trackingCode,
+        clientName: name,
+        phone: phone,
+        items: state.cart.map(i => ({ name: i.name, qty: i.qty, subtotal: i.totalPrice })),
+        total: total,
+        status: 'Recibido',
+        statusIndex: 0,
+        steps: ORDER_STATUSES.map((st, idx) => ({
+          status: st,
+          text: idx === 0 ? 'Pedido registrado y confirmado.' : '',
+          date: idx === 0 ? new Date().toISOString().split('T')[0] : '',
+          image: idx === 0 ? state.cart[0].image : ''
+        }))
+      };
+
+      state.orders.unshift(newOrder);
+
+      // Formatear mensaje para WhatsApp
+      let msg = `🛍️ *NUEVO PEDIDO - ASHLEY DETAILS STORE*\n`;
+      msg += `📌 *Código de Rastreo:* ${trackingCode}\n`;
+      msg += `👤 *Cliente:* ${name}\n`;
+      msg += `📞 *WhatsApp:* ${phone}\n\n`;
+      msg += `📝 *Detalle de Productos:*\n`;
+
+      state.cart.forEach((i, idx) => {
+        msg += `${idx + 1}. *${i.name}* ${i.fabricLabel ? `(${i.fabricLabel})` : ''}\n`;
+        msg += `   • Cantidad: ${i.qty} und. | Subtotal: S/ ${i.totalPrice.toFixed(2)}\n`;
+        msg += `   • Personalización: ${i.customText}\n`;
+      });
+
+      msg += `\n💰 *GRAN TOTAL:* S/ ${total.toFixed(2)}\n`;
+      msg += `\n¡Hola! Acabo de hacer este pedido. ¿Me pueden confirmar los datos de pago por favor?`;
 
       state.cart = [];
       updateHeaderOrderCount();
       closeCartModal();
-      window.open(`https://wa.me/51987654321?text=${encodeURIComponent(msg)}`, '_blank');
+
+      const encodedMsg = encodeURIComponent(msg);
+      window.open(`https://wa.me/51987654321?text=${encodedMsg}`, '_blank');
+      showToast(`¡Pedido enviado! Tu código de rastreo es: ${trackingCode}`, 'success');
     }
 
+    // VISTA PREVIA Y PERSONALIZACIÓN DE PRODUCTO
     function openProductPreview(id) {
       state.previewProductId = id;
       const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
       const enabled = getEnabledFabricsForProduct(prod);
       state.previewFabricId = enabled[0].id;
+      state.previewQty = 1;
+      state.previewCustomText = '';
       renderPreviewModal();
       document.getElementById('preview-modal')?.classList.remove('hidden');
     }
@@ -365,112 +451,179 @@
       if (!card || !prod) return;
 
       const enabled = getEnabledFabricsForProduct(prod);
-      const pricing = getPricingInfoForProduct(prod, 1, state.previewFabricId);
+      const pricing = getPricingInfoForProduct(prod, state.previewQty, state.previewFabricId);
       const poloFlag = isPoloProduct(prod);
+      const subtotal = pricing.activePrice * state.previewQty;
 
       card.innerHTML = `
-        <div class="flex justify-between border-b pb-3">
-          <h2 class="font-black text-lg">${escapeHtml(prod.name)}</h2>
-          <button onclick="closeProductPreview()" class="bg-[#0d1b2a] text-white px-3 py-1 text-xs font-bold rounded">Cerrar</button>
+        <div class="flex justify-between items-center border-b pb-3">
+          <h2 class="font-black text-xl text-[#582388]">${escapeHtml(prod.name)}</h2>
+          <button onclick="closeProductPreview()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 text-xs font-bold rounded-lg transition">Cerrar</button>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <img src="${prod.image}" alt="${prod.name}" class="w-full h-56 object-cover border rounded" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="space-y-3">
-            <p class="text-xs text-neutral-600">${escapeHtml(prod.description)}</p>
+            <img src="${prod.image}" alt="${prod.name}" class="w-full h-64 object-cover border border-slate-200 rounded-xl shadow-xs" />
+            <p class="text-xs text-neutral-600 leading-relaxed">${escapeHtml(prod.description)}</p>
+          </div>
+          <div class="space-y-4">
             ${poloFlag ? `
               <div>
-                <label class="block text-xs font-bold text-[#582388] mb-1">Selecciona Tela</label>
-                <select onchange="state.previewFabricId=this.value; renderPreviewModal();" class="w-full border p-2 text-xs rounded">
+                <label class="block text-xs font-bold text-[#582388] mb-1">Elige la Tela:</label>
+                <select onchange="state.previewFabricId=this.value; renderPreviewModal();" class="w-full border border-slate-300 p-2.5 text-xs rounded-lg font-semibold bg-white">
                   ${enabled.map(f => `<option value="${f.id}" ${f.id === state.previewFabricId ? 'selected' : ''}>${f.label}</option>`).join('')}
                 </select>
               </div>
             ` : ''}
-            <div class="bg-[#f4f6f8] border p-3 grid grid-cols-2 text-center rounded">
-              <div><span class="block text-[10px] text-neutral-500 font-bold">UNIDAD</span><span class="font-black text-sm">S/ ${pricing.unitBase.toFixed(2)}</span></div>
-              <div><span class="block text-[10px] text-[#00a8e8] font-bold">AL POR MAYOR</span><span class="font-black text-sm text-emerald-700">S/ ${pricing.bulkRef.toFixed(2)}</span></div>
+
+            <div class="bg-purple-50 border border-purple-100 p-3 rounded-xl space-y-2">
+              <span class="block text-[11px] font-bold text-purple-900 uppercase tracking-wider">Escala de Precios al por Mayor:</span>
+              <div class="grid grid-cols-3 gap-1.5 text-center text-[10px]">
+                ${WHOLESALE_TIERS.map(t => {
+                  const price = pricing.tiers[t] || pricing.bulkRef;
+                  const isActive = state.previewQty >= t;
+                  return `
+                    <div class="p-1.5 rounded-md border ${isActive ? 'bg-[#582388] text-white border-[#582388] font-bold' : 'bg-white text-slate-600 border-slate-200'}">
+                      <span class="block font-bold">≥ ${t} und</span>
+                      <span>S/ ${price.toFixed(2)}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
             </div>
-            <button onclick="closeProductPreview(); openOrderModal('${prod.id}', '${state.previewFabricId}');" class="w-full bg-[#00a8e8] text-white py-3 font-extrabold uppercase text-xs rounded">Personalizar y Comprar</button>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Cantidad a solicitar:</label>
+              <input type="number" min="1" value="${state.previewQty}" oninput="state.previewQty=Math.max(1, parseInt(this.value)||1); renderPreviewModal();" class="w-full border border-slate-300 p-2.5 text-xs rounded-lg font-bold" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Detalle de Personalización / Foto o Frase:</label>
+              <textarea oninput="state.previewCustomText=this.value" placeholder="Ej: Logo en el pecho izquierdo, nombre Carlos, talla L..." class="w-full border border-slate-300 p-2 text-xs rounded-lg h-16">${state.previewCustomText}</textarea>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl flex items-center justify-between">
+              <div>
+                <span class="block text-[10px] uppercase font-bold text-emerald-800">Precio Unitario Aplicado:</span>
+                <span class="text-xs font-bold text-emerald-900">S/ ${pricing.activePrice.toFixed(2)} c/u</span>
+              </div>
+              <div class="text-right">
+                <span class="block text-[10px] uppercase font-bold text-emerald-800">Subtotal:</span>
+                <span class="text-base font-black text-emerald-700">S/ ${subtotal.toFixed(2)}</span>
+              </div>
+            </div>
+
+            <button onclick="addToCartFromPreview()" class="w-full bg-[#582388] hover:bg-[#43196a] text-white py-3.5 font-extrabold uppercase text-xs rounded-xl shadow-md transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 11h-6V5a1 1 0 0 0-2 0v6H5a1 1 0 0 0 0 2h6v6a1 1 0 0 0 2 0v-6h6a1 1 0 0 0 0-2z"/></svg>
+              <span>Agregar a mi Lista de Pedido</span>
+            </button>
           </div>
         </div>
       `;
     }
 
-    function openOrderModal(id, fabricId) {
-      state.orderModalState = { productId: id, fabricId: fabricId || 'reactivo_20', qty: '1', clientName: '', clientPhone: '', customText: '' };
-      renderOrderModal();
-      document.getElementById('order-modal')?.classList.remove('hidden');
-    }
-
-    function closeOrderModal() {
-      document.getElementById('order-modal')?.classList.add('hidden');
-    }
-
-    function renderOrderModal() {
-      const card = document.getElementById('order-modal-card');
-      const prod = state.products.find(p => p.id === state.orderModalState.productId);
-      if (!card || !prod) return;
-
-      const om = state.orderModalState;
-      const pricing = getPricingInfoForProduct(prod, om.qty, om.fabricId);
-      const total = pricing.activePrice * (parseInt(om.qty, 10) || 1);
-
-      card.innerHTML = `
-        <div class="flex justify-between border-b pb-3">
-          <h3 class="font-black text-base">Comprar: ${escapeHtml(prod.name)}</h3>
-          <button onclick="closeOrderModal()" class="bg-[#0d1b2a] text-white px-3 py-1 text-xs font-bold rounded">Cerrar</button>
-        </div>
-        <div class="space-y-3 text-xs">
-          <div>
-            <label class="block font-bold mb-1">Cantidad</label>
-            <input type="number" min="1" value="${om.qty}" oninput="state.orderModalState.qty=this.value; renderOrderModal();" class="w-full border p-2 rounded" />
-          </div>
-          <div>
-            <label class="block font-bold mb-1">Detalle de Diseño</label>
-            <textarea oninput="state.orderModalState.customText=this.value" placeholder="Nombres, franja, tallas..." class="w-full border p-2 rounded h-16">${om.customText}</textarea>
-          </div>
-          <div class="bg-[#f4f6f8] p-3 flex justify-between items-center rounded border">
-            <span>Total Estimado:</span>
-            <span class="font-black text-base text-emerald-700">S/ ${total.toFixed(2)}</span>
-          </div>
-          <button onclick="confirmOrderFromModal()" class="w-full bg-[#00a8e8] text-white py-3 font-extrabold uppercase rounded">Agregar al Carrito</button>
-        </div>
-      `;
-    }
-
-    function confirmOrderFromModal() {
-      const om = state.orderModalState;
-      addToCart(om.productId, om.fabricId, om.qty, om.customText);
-      closeOrderModal();
+    function addToCartFromPreview() {
+      addToCart(state.previewProductId, state.previewFabricId, state.previewQty, state.previewCustomText);
+      closeProductPreview();
       openCartModal();
     }
 
+    // RENDERIZADO CATÁLOGO E INICIO
+    function renderCatalogBanner(container) {
+      if (!container || state.bannerSlides.length === 0) return;
+      const slide = state.bannerSlides[state.activeSlideIndex] || state.bannerSlides[0];
+
+      container.innerHTML = `
+        <div class="relative h-64 sm:h-96 bg-slate-900 rounded-2xl overflow-hidden shadow-lg border border-slate-200">
+          <img src="${slide.image}" class="w-full h-full object-cover animate-banner-img opacity-85" />
+          <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex items-center p-6 sm:p-12">
+            <div class="max-w-lg space-y-3 text-white">
+              <span class="bg-purple-600 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full inline-block">Promoción Especial</span>
+              <h2 class="text-2xl sm:text-4xl font-black leading-tight">${escapeHtml(slide.title)}</h2>
+              <p class="text-xs sm:text-sm text-purple-200 font-medium">${escapeHtml(slide.subtitle)}</p>
+              <button type="button" onclick="setActiveView('catalog')" class="mt-2 bg-white text-[#582388] hover:bg-purple-100 font-extrabold text-xs px-5 py-2.5 rounded-xl uppercase tracking-wider shadow transition">Ver Productos</button>
+            </div>
+          </div>
+          ${state.bannerSlides.length > 1 ? `
+            <div class="absolute bottom-4 right-4 flex gap-1.5 z-10">
+              ${state.bannerSlides.map((_, i) => `
+                <button onclick="state.activeSlideIndex=${i}; renderCatalogBanner(document.getElementById('catalog-banner-container'));" class="w-3 h-3 rounded-full transition ${i === state.activeSlideIndex ? 'bg-white' : 'bg-white/40'}"></button>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
     function renderCatalogView() {
-      const slide = state.bannerSlides[0];
       return `
-        <div class="space-y-8">
-          <section class="relative h-64 sm:h-80 bg-[#f7f4eb] border rounded overflow-hidden">
-            <img src="${slide.image}" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-r from-white/90 to-transparent flex items-center p-8">
-              <div class="max-w-md space-y-2">
-                <h2 class="text-3xl font-black text-[#582388]">${escapeHtml(slide.title)}</h2>
-                <p class="bg-[#facc15] text-[#0d1b2a] font-bold text-xs inline-block px-2 py-1">${escapeHtml(slide.subtitle)}</p>
-              </div>
+        <div class="space-y-12">
+          <!-- Banner Principal Movible -->
+          <div id="catalog-banner-container"></div>
+
+          <!-- Banner de Envíos Nacionales -->
+          <section class="bg-gradient-to-r from-[#582388] to-[#3b155e] rounded-2xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 max-w-xl text-center md:text-left">
+              <span class="bg-yellow-400 text-slate-900 text-[10px] font-black uppercase px-2.5 py-1 rounded">Envíos a todo el país</span>
+              <h3 class="text-xl sm:text-2xl font-black">${escapeHtml(state.shippingBanner.title)}</h3>
+              <p class="text-xs text-purple-200">${escapeHtml(state.shippingBanner.description)}</p>
+            </div>
+            <img src="${state.shippingBanner.image}" class="w-48 h-28 object-cover rounded-xl border-2 border-purple-300/40 shadow-sm shrink-0" />
+          </section>
+
+          <!-- Productos Destacados -->
+          <section class="space-y-6">
+            <div class="text-center space-y-1">
+              <h2 class="text-2xl font-black text-[#582388] uppercase tracking-wider">PRODUCTOS DESTACADOS</h2>
+              <p class="text-xs text-slate-500">Los artículos más pedidos para eventos, empresas y regalos personalizados.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${state.products.map(prod => `
+                <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between">
+                  <div>
+                    <div class="relative h-48 bg-slate-100 overflow-hidden cursor-pointer" onclick="openProductPreview('${prod.id}')">
+                      <img src="${prod.image}" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+                      <span class="absolute top-3 left-3 bg-[#582388] text-white text-[10px] font-bold px-2.5 py-1 rounded-full">${escapeHtml(prod.badge)}</span>
+                    </div>
+                    <div class="p-4 space-y-2">
+                      <h3 class="font-bold text-sm text-slate-800 line-clamp-1">${escapeHtml(prod.name)}</h3>
+                      <p class="text-xs text-slate-500 line-clamp-2">${escapeHtml(prod.description)}</p>
+                      
+                      <div class="pt-2 flex justify-between items-baseline border-t border-slate-100">
+                        <div>
+                          <span class="text-[10px] text-slate-400 font-bold block">UNIDAD</span>
+                          <span class="font-black text-sm text-slate-800">S/ ${prod.priceUnit.toFixed(2)}</span>
+                        </div>
+                        <div class="text-right">
+                          <span class="text-[10px] text-purple-700 font-bold block">POR MAYOR</span>
+                          <span class="font-black text-sm text-emerald-700">S/ ${prod.priceBulk.toFixed(2)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-4 pt-0">
+                    <button onclick="openProductPreview('${prod.id}')" class="w-full bg-[#582388] hover:bg-[#43196a] text-white py-2.5 font-bold uppercase text-xs rounded-xl shadow transition">Personalizar / Cotizar</button>
+                  </div>
+                </div>
+              `).join('')}
             </div>
           </section>
 
-          <section>
-            <h2 class="text-xl font-black text-center uppercase tracking-wider mb-4">PRODUCTOS DESTACADOS</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              ${state.products.map(prod => `
-                <div class="border rounded p-4 flex flex-col justify-between space-y-3 bg-white shadow-xs">
-                  <img src="${prod.image}" class="h-44 w-full object-cover rounded cursor-pointer" onclick="openProductPreview('${prod.id}')" />
-                  <div>
-                    <h3 class="font-bold text-sm">${escapeHtml(prod.name)}</h3>
-                    <p class="text-xs text-neutral-500 line-clamp-2 mt-1">${escapeHtml(prod.description)}</p>
-                  </div>
-                  <div class="flex justify-between items-center border-t pt-2">
-                    <span class="font-black text-sm text-emerald-700">S/ ${prod.priceUnit.toFixed(2)}</span>
-                    <button onclick="openProductPreview('${prod.id}')" class="bg-[#6b2ea3] text-white px-3 py-1.5 text-xs font-bold uppercase rounded">Ver Detalle</button>
+          <!-- Últimos Artículos / Noticias -->
+          <section class="space-y-6 pt-4 border-t border-slate-200">
+            <div class="text-center space-y-1">
+              <h2 class="text-2xl font-black text-[#582388] uppercase tracking-wider">ÚLTIMOS ARTÍCULOS</h2>
+              <p class="text-xs text-slate-500">Consejos de estampado, guías de cuidado y novedades corporativas.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${state.articles.map(art => `
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 flex gap-4 items-center shadow-xs">
+                  <img src="${art.image}" class="w-28 h-28 object-cover rounded-xl shrink-0 border" />
+                  <div class="space-y-1.5">
+                    <span class="text-[10px] font-bold text-purple-700 uppercase">${art.date}</span>
+                    <h3 class="font-bold text-sm text-slate-800">${escapeHtml(art.title)}</h3>
+                    <p class="text-xs text-slate-500 line-clamp-2">${escapeHtml(art.summary)}</p>
                   </div>
                 </div>
               `).join('')}
@@ -480,57 +633,275 @@
       `;
     }
 
+    // RENDERIZADO SEGUIMIENTO DE PEDIDOS
     function renderTrackView() {
+      const order = state.foundOrder;
       return `
-        <div class="max-w-xl mx-auto py-8 bg-white border p-6 rounded space-y-4 shadow-sm">
-          <h2 class="text-xl font-black text-center uppercase">Rastrear Pedido</h2>
-          <div class="flex gap-2">
-            <input type="text" id="track-input" placeholder="Ej: ADS-1001" class="flex-grow border p-2 text-xs rounded uppercase font-bold" />
-            <button onclick="showToast('Pedido no encontrado en modo demo.', 'error')" class="bg-[#00a8e8] text-white px-4 py-2 font-bold text-xs uppercase rounded">Buscar</button>
+        <div class="max-w-2xl mx-auto space-y-6">
+          <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm text-center space-y-4">
+            <h2 class="text-2xl font-black text-[#582388] uppercase tracking-wider">SEGUIMIENTO DE PEDIDO</h2>
+            <p class="text-xs text-slate-500">Ingresa tu Código Único de Rastreo (Ejemplo: <strong>ADS-1001</strong>) o tu número de teléfono.</p>
+            <div class="flex gap-2 max-w-md mx-auto">
+              <input type="text" id="track-input" placeholder="Código (ADS-XXXX) o Teléfono" class="flex-grow border border-slate-300 p-3 text-xs rounded-xl font-bold uppercase text-center" />
+              <button onclick="searchOrderTrack()" class="bg-[#582388] hover:bg-[#43196a] text-white px-5 py-3 text-xs font-bold uppercase rounded-xl transition">Buscar</button>
+            </div>
+          </div>
+
+          ${order ? `
+            <div class="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-4">
+                <div>
+                  <span class="text-xs text-slate-400 font-bold uppercase block">Código de Pedido:</span>
+                  <span class="text-lg font-black text-[#582388]">${order.id}</span>
+                </div>
+                <div>
+                  <span class="text-xs text-slate-400 font-bold uppercase block">Cliente:</span>
+                  <span class="text-sm font-bold text-slate-800">${escapeHtml(order.clientName)}</span>
+                </div>
+              </div>
+
+              <!-- Pasos / LÍNEA DE TIEMPO -->
+              <div class="space-y-4">
+                <h3 class="font-bold text-xs uppercase tracking-wider text-slate-700">Estado del Proceso:</h3>
+                <div class="space-y-3">
+                  ${order.steps.map((st, idx) => {
+                    const isDone = idx <= order.statusIndex;
+                    return `
+                      <div class="border rounded-xl p-3.5 flex items-start gap-4 transition ${isDone ? 'bg-purple-50/70 border-purple-200' : 'bg-slate-50 border-slate-200 opacity-60'}">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-bold text-xs ${isDone ? 'bg-[#582388] text-white' : 'bg-slate-300 text-slate-600'}">
+                          ${idx + 1}
+                        </div>
+                        <div class="flex-grow space-y-1">
+                          <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-xs text-slate-800">${st.status}</h4>
+                            ${st.date ? `<span class="text-[10px] text-purple-700 font-bold">${st.date}</span>` : ''}
+                          </div>
+                          ${st.text ? `<p class="text-xs text-slate-600">${escapeHtml(st.text)}</p>` : ''}
+                        </div>
+                        ${st.image ? `<img src="${st.image}" class="w-14 h-14 object-cover rounded-lg border shrink-0" />` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function searchOrderTrack() {
+      const q = (document.getElementById('track-input')?.value || '').trim().toUpperCase();
+      if (!q) return showToast('Ingresa un código para buscar.', 'error');
+      const found = state.orders.find(o => o.id === q || o.phone.includes(q));
+      if (found) {
+        state.foundOrder = found;
+        renderApp();
+      } else {
+        showToast('No se encontró ningún pedido con ese código.', 'error');
+      }
+    }
+
+    // RENDERIZADO DASHBOARD ADMINISTRADOR
+    function renderAdminView() {
+      if (!state.isAdmin) {
+        return `
+          <div class="max-w-sm mx-auto bg-white border border-slate-200 p-6 rounded-2xl shadow-sm space-y-4">
+            <div class="text-center space-y-1">
+              <h2 class="text-xl font-black text-[#582388] uppercase">Ingreso Dashboard</h2>
+              <p class="text-xs text-slate-500">Administración de tienda y pedidos</p>
+            </div>
+            <input id="admin-user" type="text" placeholder="Usuario" class="w-full border border-slate-300 p-2.5 text-xs rounded-lg font-bold" />
+            <input id="admin-pass" type="password" placeholder="Contraseña" class="w-full border border-slate-300 p-2.5 text-xs rounded-lg font-bold" />
+            <button onclick="loginAdmin()" class="w-full bg-[#582388] hover:bg-[#43196a] text-white py-3 text-xs font-extrabold uppercase rounded-lg shadow transition">Ingresar</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-8 max-w-5xl mx-auto">
+          <div class="flex justify-between items-center bg-white p-5 border border-slate-200 rounded-2xl shadow-xs">
+            <div>
+              <h2 class="font-black text-xl text-[#582388]">Panel de Control Administrador</h2>
+              <span class="text-xs text-slate-500">Gestión total de catálogo, banners y pedidos</span>
+            </div>
+            <button onclick="state.isAdmin=false; renderApp();" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold uppercase rounded-lg transition">Cerrar Sesión</button>
+          </div>
+
+          <!-- GESTIÓN DE PRODUCTOS -->
+          <div class="bg-white border border-slate-200 p-6 rounded-2xl space-y-6 shadow-xs">
+            <h3 class="font-black text-base text-slate-800 border-b pb-2">1. Productos Existentes (Eliminar / Crear)</h3>
+            <div class="grid grid-cols-1 gap-3">
+              ${state.products.map(p => `
+                <div class="flex items-center justify-between p-3 border rounded-xl bg-slate-50 text-xs">
+                  <div class="flex items-center gap-3">
+                    <img src="${p.image}" class="w-10 h-10 object-cover rounded-md" />
+                    <div>
+                      <h4 class="font-bold text-slate-800">${escapeHtml(p.name)}</h4>
+                      <span class="text-slate-500">Unidad: S/ ${p.priceUnit} | Mayor: S/ ${p.priceBulk}</span>
+                    </div>
+                  </div>
+                  <button onclick="deleteProduct('${p.id}')" class="bg-red-100 text-red-700 hover:bg-red-200 px-3 py-1.5 font-bold rounded-lg transition">Eliminar</button>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Formulario Crear Producto -->
+            <div class="border-t pt-4 space-y-3">
+              <h4 class="font-bold text-xs uppercase text-[#582388]">Agregar Nuevo Producto:</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="new-prod-name" type="text" placeholder="Nombre del producto" class="border p-2 text-xs rounded-lg" />
+                <input id="new-prod-img" type="text" placeholder="URL de la imagen" class="border p-2 text-xs rounded-lg" />
+                <input id="new-prod-unit" type="number" placeholder="Precio Unidad (S/)" class="border p-2 text-xs rounded-lg" />
+                <input id="new-prod-bulk" type="number" placeholder="Precio Por Mayor (S/)" class="border p-2 text-xs rounded-lg" />
+              </div>
+              <textarea id="new-prod-desc" placeholder="Descripción breve" class="w-full border p-2 text-xs rounded-lg h-16"></textarea>
+              <button onclick="createProduct()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 font-extrabold text-xs uppercase rounded-lg transition">Guardar Producto</button>
+            </div>
+          </div>
+
+          <!-- GESTIÓN DE BANNERS CON MOVIMIENTO -->
+          <div class="bg-white border border-slate-200 p-6 rounded-2xl space-y-4 shadow-xs">
+            <h3 class="font-black text-base text-slate-800 border-b pb-2">2. Banners del Carrusel Principal</h3>
+            <div class="space-y-2">
+              ${state.bannerSlides.map(b => `
+                <div class="flex items-center justify-between p-3 border rounded-xl text-xs bg-slate-50">
+                  <div class="flex items-center gap-3">
+                    <img src="${b.image}" class="w-16 h-10 object-cover rounded" />
+                    <div>
+                      <h4 class="font-bold">${escapeHtml(b.title)}</h4>
+                      <span class="text-slate-500">${escapeHtml(b.subtitle)}</span>
+                    </div>
+                  </div>
+                  <button onclick="deleteBanner('${b.id}')" class="text-red-600 font-bold hover:underline">Eliminar</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
+              <input id="new-b-title" type="text" placeholder="Título Banner" class="border p-2 text-xs rounded-lg" />
+              <input id="new-b-sub" type="text" placeholder="Subtítulo" class="border p-2 text-xs rounded-lg" />
+              <input id="new-b-img" type="text" placeholder="URL Imagen" class="border p-2 text-xs rounded-lg" />
+            </div>
+            <button onclick="createBanner()" class="bg-[#582388] text-white px-4 py-2 font-bold text-xs uppercase rounded-lg">Agregar Slide</button>
+          </div>
+
+          <!-- GESTIÓN DE ÚLTIMOS ARTÍCULOS -->
+          <div class="bg-white border border-slate-200 p-6 rounded-2xl space-y-4 shadow-xs">
+            <h3 class="font-black text-base text-slate-800 border-b pb-2">3. Últimos Artículos / Noticias</h3>
+            <div class="space-y-2">
+              ${state.articles.map(a => `
+                <div class="flex items-center justify-between p-3 border rounded-xl text-xs bg-slate-50">
+                  <span class="font-bold">${escapeHtml(a.title)}</span>
+                  <button onclick="deleteArticle('${a.id}')" class="text-red-600 font-bold hover:underline">Eliminar</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+              <input id="new-art-title" type="text" placeholder="Título del Artículo" class="border p-2 text-xs rounded-lg" />
+              <input id="new-art-img" type="text" placeholder="URL Imagen" class="border p-2 text-xs rounded-lg" />
+            </div>
+            <textarea id="new-art-sum" placeholder="Resumen del artículo..." class="w-full border p-2 text-xs rounded-lg h-16"></textarea>
+            <button onclick="createArticle()" class="bg-[#582388] text-white px-4 py-2 font-bold text-xs uppercase rounded-lg">Publicar Artículo</button>
           </div>
         </div>
       `;
     }
 
-    function renderAdminView() {
-      if (!state.isAdmin) {
-        return `
-          <div class="max-w-sm mx-auto py-8 bg-white border p-6 rounded space-y-4 shadow-sm">
-            <h2 class="text-xl font-black text-center uppercase">Ingreso Dashboard</h2>
-            <input id="admin-user" type="text" placeholder="Usuario (admin)" class="w-full border p-2 text-xs rounded" />
-            <input id="admin-pass" type="password" placeholder="Contraseña (1234)" class="w-full border p-2 text-xs rounded" />
-            <button onclick="if(document.getElementById('admin-user').value==='admin'&&document.getElementById('admin-pass').value==='1234'){state.isAdmin=true; renderApp();}else{showToast('Credenciales incorrectas','error');}" class="w-full bg-[#0d1b2a] text-white py-2 font-bold text-xs uppercase rounded">Ingresar</button>
-          </div>
-        `;
+    function loginAdmin() {
+      const u = (document.getElementById('admin-user')?.value || '').trim();
+      const p = (document.getElementById('admin-pass')?.value || '').trim();
+      if (u === 'admin' && p === '1234') {
+        state.isAdmin = true;
+        renderApp();
+      } else {
+        showToast('Credenciales incorrectas (Usar: admin / 1234)', 'error');
       }
-      return `
-        <div class="space-y-6">
-          <div class="flex justify-between items-center bg-[#f4f6f8] p-4 border rounded">
-            <h2 class="font-black text-lg">Panel Administrador</h2>
-            <button onclick="state.isAdmin=false; renderApp();" class="bg-red-600 text-white px-3 py-1 text-xs font-bold uppercase rounded">Cerrar Sesión</button>
-          </div>
-          <div class="bg-white border p-4 rounded space-y-3">
-            <h3 class="font-bold text-sm">Gestionar Productos Existentes</h3>
-            ${state.products.map(p => `
-              <div class="flex justify-between items-center border-b pb-2 text-xs">
-                <span>${p.name} - S/ ${p.priceUnit}</span>
-                <button onclick="state.products=state.products.filter(x=>x.id!='${p.id}'); renderApp();" class="text-red-600 font-bold">Eliminar</button>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(p => p.id !== id);
+      showToast('Producto eliminado.', 'success');
+      renderApp();
+    }
+
+    function createProduct() {
+      const name = (document.getElementById('new-prod-name')?.value || '').trim();
+      const img = (document.getElementById('new-prod-img')?.value || '').trim();
+      const unit = parseFloat(document.getElementById('new-prod-unit')?.value) || 0;
+      const bulk = parseFloat(document.getElementById('new-prod-bulk')?.value) || 0;
+      const desc = (document.getElementById('new-prod-desc')?.value || '').trim();
+
+      if (!name || unit <= 0) return showToast('Completa el nombre y precio.', 'error');
+
+      const newProd = {
+        id: 'prod-' + Date.now(),
+        name,
+        category: 'Personalizados',
+        subcategory: 'General',
+        priceUnit: unit,
+        priceBulk: bulk || unit,
+        bulkMin: 3,
+        wholesaleTiers: buildDefaultWholesaleTiers(unit, bulk || unit),
+        description: desc || 'Producto personalizado de alta calidad.',
+        image: img || FALLBACK_IMG,
+        badge: 'Nuevo',
+        isPolo: name.toLowerCase().includes('polo'),
+        fabricPrices: buildDefaultFabricConfig()
+      };
+
+      state.products.push(newProd);
+      showToast('Producto agregado con éxito.', 'success');
+      renderApp();
+    }
+
+    function deleteBanner(id) {
+      state.bannerSlides = state.bannerSlides.filter(b => b.id !== id);
+      showToast('Banner eliminado.', 'success');
+      renderApp();
+    }
+
+    function createBanner() {
+      const title = (document.getElementById('new-b-title')?.value || '').trim();
+      const sub = (document.getElementById('new-b-sub')?.value || '').trim();
+      const img = (document.getElementById('new-b-img')?.value || '').trim();
+      if (!title || !img) return showToast('Completa el título e imagen.', 'error');
+      state.bannerSlides.push({ id: 'b-' + Date.now(), title, subtitle: sub, image: img });
+      showToast('Slide agregado.', 'success');
+      renderApp();
+    }
+
+    function deleteArticle(id) {
+      state.articles = state.articles.filter(a => a.id !== id);
+      showToast('Artículo eliminado.', 'success');
+      renderApp();
+    }
+
+    function createArticle() {
+      const title = (document.getElementById('new-art-title')?.value || '').trim();
+      const img = (document.getElementById('new-art-img')?.value || '').trim();
+      const sum = (document.getElementById('new-art-sum')?.value || '').trim();
+      if (!title) return showToast('Ingresa el título.', 'error');
+      state.articles.push({ id: 'a-' + Date.now(), title, date: new Date().toISOString().split('T')[0], summary: sum, image: img || FALLBACK_IMG });
+      showToast('Artículo publicado.', 'success');
+      renderApp();
     }
 
     function renderApp() {
       updateHeaderOrderCount();
       const container = document.getElementById('app-content');
       if (!container) return;
-      if (state.view === 'track') container.innerHTML = renderTrackView();
-      else if (state.view === 'admin') container.innerHTML = renderAdminView();
-      else container.innerHTML = renderCatalogView();
+
+      if (state.view === 'track') {
+        container.innerHTML = renderTrackView();
+      } else if (state.view === 'admin') {
+        container.innerHTML = renderAdminView();
+      } else {
+        container.innerHTML = renderCatalogView();
+        renderCatalogBanner(document.getElementById('catalog-banner-container'));
+      }
     }
 
+    // Inicialización al cargar la página
     renderApp();
   </script>
 </body>
